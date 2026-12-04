@@ -61,7 +61,7 @@ TODO(Adi): Still unknown — add only if public-safe:
 
 ## Samsung Semiconductor Research Fellow (with Texas A&M Chemical Engineering)
 
-- Dates: January 2026 – present, College Station, Texas.
+- Dates: January 2026 – December 2026, College Station, Texas.
 - Affiliation: Samsung Semiconductor & the Artie McFerrin Department of Chemical Engineering at Texas A&M.
 - See research.md ("Thermal-switching battery composite") for the full description.
 

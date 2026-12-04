@@ -31,7 +31,7 @@ Only skills listed on his portfolio or resume, with where he has used them.
 
 ## Materials processing and testing
 
-- Pyrolysis and polymer-derived ceramics (silicon carbide from polycarbosilane).
+- Pyrolysis and polymer-derived ceramics (conductive silicon carbide fibers from polycarbosilane).
 - Composite formulation, drop casting, nanowire fabrication, pellet compaction and heat treatment (thermal-switching battery composite).
 - Thermal-conductivity characterization.
 - Thermal testing (hot-plate heating, surface temperature measurements).
@@ -39,7 +39,7 @@ Only skills listed on his portfolio or resume, with where he has used them.
 
 ## Materials characterization
 
-- Scanning electron microscopy (SEM), X-ray diffraction (XRD), Fourier-transform infrared spectroscopy (FTIR), thermogravimetric analysis (TGA), optical microscopy, four-point probe.
+- Scanning electron microscopy (SEM), X-ray diffraction (XRD), Fourier-transform infrared spectroscopy (FTIR), thermogravimetric analysis (TGA), optical microscopy, laser flash analysis (LFA), four-point probe.
 
 ## Modeling and simulation
 

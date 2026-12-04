@@ -112,10 +112,74 @@ export const experience = [
     ],
   },
   {
+    id: 3,
+    role: "Undergraduate Researcher, Green Lab",
+    company: "Artie McFerrin Department of Chemical Engineering, Texas A&M University",
+    period: "College Station, TX • Aug 2025 – Present",
+    description: [
+      "Fabricated electrically conductive silicon carbide (SiC) fibers from liquid polycarbosilane (PCS) for use as RF susceptors in continuous materials processing",
+      "Established an end-to-end fiber fabrication process encompassing degassing, curing, and pyrolysis; conducted 10+ controlled thermal processing campaigns at 800–1200 °C, varying ramp rate, temperature, and atmosphere",
+      "Identified the onset of electrical conductivity at 750–800 °C using four-point probe measurements, establishing a lower-temperature processing window for conductive SiC fiber fabrication",
+      "Achieved 92% SiC phase purity via XRD, characterized fiber morphology and coating integrity via SEM, and evaluated roll-to-roll RF heating using a copper applicator at 100–200 MHz and 1–10 W"
+    ],
+    tags: ["Silicon Carbide", "Polymer-Derived Ceramics", "Materials Science"],
+    icon: "furnace",
+    summary: "Turning a liquid polymer into conductive silicon carbide fibers that heat up in a radio-frequency field, and finding how low the bake temperature can go.",
+    org: "Texas A&M · Green Lab",
+    place: "College Station, TX",
+    blurb: "Turning a liquid polymer into conductive silicon carbide fibers, and finding how low the bake temperature can go.",
+    stats: [["92%", "SiC phase purity"], ["750–800 °C", "where conductivity switches on"], ["10+", "controlled furnace runs"]],
+    poster: "pyrolysis",
+    walkthrough: {
+      title: "From liquid polymer to conductive ceramic",
+      subtitle: "Polymer-derived silicon carbide · Green Lab",
+      note: "Schematic diagrams, not measured data.",
+      steps: [
+        { label: "Goal", diagram: "pyrolysis", text: "Silicon carbide fibers can heat up inside a radio-frequency field, which makes them useful RF susceptors for continuous materials processing. The goal is a fiber that conducts, made at the lowest bake temperature possible." },
+        { label: "Bake", chain: ["Degas", "Cure", "Pyrolyze at 800–1200 °C"], text: "I built the fiber process end to end from liquid polycarbosilane, running 10+ controlled furnace campaigns while varying the ramp rate, temperature and atmosphere." },
+        { label: "Measure", findings: [["750–800 °C", "is where four-point probe readings show conductivity switching on"]], text: "I measured each run with a four-point probe to find where the material starts to conduct." },
+        { label: "Check", diagram: "xrd", text: "XRD showed how much of the fiber became silicon carbide, SEM showed fiber morphology and coating integrity, and a copper RF applicator at 100–200 MHz and 1–10 W tested roll-to-roll heating." },
+        { label: "Findings", findings: [["750–800 °C", "opens a lower-temperature processing window for conductive SiC fibers"], ["92%", "silicon carbide phase purity, measured by XRD"]], text: "Conductive fibers can be made at a lower temperature than the furnace campaigns started from." },
+      ],
+    },
+    kind: "research",
+    story: {
+      project: {
+        text: "Silicon carbide (SiC) is a tough ceramic that can heat up inside a radio-frequency field, which makes it useful as an RF susceptor. This project makes conductive SiC fibers from a liquid polymer, polycarbosilane (PCS), by baking it in a furnace, for use in continuous materials processing. The goal is to find how low the bake temperature can go while the fibers still conduct electricity.",
+        diagram: "pyrolysis",
+        caption: "The furnace heats the liquid polymer until it turns into ceramic. Between 750 and 800 °C, the material starts to conduct electricity.",
+        explainer: {
+          title: "What is pyrolysis?",
+          text: "Pyrolysis is baking a material at high temperature without oxygen. A preceramic polymer like polycarbosilane cures into a solid, then converts into silicon carbide ceramic. The temperature profile controls its structure, and whether it conducts.",
+        },
+      },
+      approach: [
+        {
+          title: "Built the fiber process end to end",
+          text: "Established a fiber fabrication process from liquid PCS through degassing, curing and pyrolysis, running 10+ controlled thermal processing campaigns between 800 and 1200 °C while varying the ramp rate, temperature and atmosphere.",
+        },
+        {
+          title: "Measured when it starts to conduct",
+          text: "Used four-point probe measurements to track electrical conductivity against conversion temperature, finding where it switches on.",
+        },
+        {
+          title: "Checked what it became, and how it heats",
+          text: "Used XRD to measure how much of the fiber became silicon carbide, SEM to characterize fiber morphology and coating integrity, and a copper RF applicator at 100–200 MHz and 1–10 W to evaluate roll-to-roll RF heating.",
+          diagram: "xrd",
+          caption: "Left: the X-ray scan shows peaks that match silicon carbide. Right: the fiber heats up as it passes through a radio-frequency applicator.",
+        },
+      ],
+      findings: [
+        "Electrical conductivity switches on between 750 and 800 °C, establishing a lower-temperature processing window for conductive SiC fibers.",
+        "The converted material reached 92% silicon carbide phase purity, measured by XRD.",
+      ],
+    },
+  },
+  {
     id: 2,
     role: "Samsung Semiconductor Research Fellow",
     company: "Samsung Semiconductor & Artie McFerrin Department of Chemical Engineering",
-    period: "College Station, TX • Jan 2026 – Present",
+    period: "College Station, TX • Jan 2026 – Dec 2026",
     description: [
       "Developed a passive thermal-switching composite for lithium-ion battery thermal-runaway mitigation, using indium phase change, CaCO₃ decomposition, and a retained titanium framework to transition from heat conduction to insulation",
       "Calculated thermal conductivity (k = αρCₚ) across 50–70 wt% indium formulations, identifying 65 wt% as the strongest-performing composition across thermal response and structural integrity",
@@ -191,70 +255,6 @@ export const experience = [
         "A switching barrier kept cells as cool as an ordinary heat-spreading barrier in normal use, while still containing runaway to the first cell.",
         "Of six real barrier materials, a published graphene/microsphere thermal switch did best: it stopped runaway at 3.5 mm while running within 1 K of an ideal conductor in normal use.",
         "Out of 452 silicone recipes, the pick is 40 vol% expandable microspheres with 20 vol% Al(OH)₃. It stops runaway at 2.9 mm with a 42 °C normal-use peak, using only commercial ingredients.",
-      ],
-    },
-  },
-  {
-    id: 3,
-    role: "Undergraduate Researcher, Green Lab",
-    company: "Artie McFerrin Department of Chemical Engineering, Texas A&M University",
-    period: "College Station, TX • Aug 2025 – Present",
-    description: [
-      "Project: conversion of liquid polycarbosilane (PCS) into electrically conductive silicon carbide for RF susceptor applications; targeted the lowest pyrolysis temperature needed to obtain conductivity",
-      "Processed liquid PCS through degassing, curing, resting, and pyrolysis; completed 10+ controlled runs at 800–1200 °C while varying temperature, ramp rate, and atmosphere",
-      "Narrowed the onset of measurable electrical conductivity to 900–1000 °C using four-point probe measurements, guiding subsequent trials within the identified transition range",
-      "Achieved 92% SiC phase purity using XRD, examined backbone-fiber and PCS-coating cross-sections using SEM, and evaluated RF heating at 200–300 W to assess electromagnetic coupling and temperature response"
-    ],
-    tags: ["Silicon Carbide", "Polymer-Derived Ceramics", "Materials Science"],
-    icon: "furnace",
-    summary: "Turning a liquid polymer into conductive silicon carbide, and finding the lowest bake temperature that makes it work as an RF susceptor.",
-    org: "Texas A&M · Green Lab",
-    place: "College Station, TX",
-    blurb: "Turning a liquid polymer into conductive silicon carbide, and finding the lowest bake temperature that works.",
-    stats: [["92%", "SiC phase purity"], ["900–1000 °C", "where conductivity switches on"], ["10+", "controlled furnace runs"]],
-    poster: "pyrolysis",
-    walkthrough: {
-      title: "From liquid polymer to conductive ceramic",
-      subtitle: "Polymer-derived silicon carbide · Green Lab",
-      note: "Schematic diagrams, not measured data.",
-      steps: [
-        { label: "Goal", diagram: "pyrolysis", text: "Silicon carbide can heat up inside a radio-frequency field, which makes it a useful RF susceptor. The goal is the lowest bake temperature that still makes it conduct." },
-        { label: "Bake", chain: ["Degas", "Cure", "Rest", "Pyrolyze at 800–1200 °C"], text: "I took liquid polycarbosilane through every stage, completing 10+ controlled runs while varying the temperature, ramp rate and atmosphere." },
-        { label: "Measure", findings: [["900–1000 °C", "is where four-point probe readings show conductivity switching on"]], text: "I measured each run with a four-point probe, then focused later trials on the range where the material started to conduct." },
-        { label: "Check", diagram: "xrd", text: "XRD showed how much of the sample became silicon carbide, SEM showed the cross-sections, and RF heating at 200–300 W showed how conversion temperature affects heating." },
-        { label: "Findings", findings: [["900–1000 °C", "narrows where the search for the lowest workable temperature needs to focus"], ["92%", "silicon carbide phase purity, measured by XRD"]], text: "The next trials can now focus on a much narrower range." },
-      ],
-    },
-    kind: "research",
-    story: {
-      project: {
-        text: "Silicon carbide (SiC) is a tough ceramic that can heat up inside a radio-frequency field, which makes it useful as an RF susceptor. This project makes it from a liquid polymer, polycarbosilane (PCS), by baking it in a furnace. The goal is to find the lowest bake temperature that still makes the ceramic conduct electricity.",
-        diagram: "pyrolysis",
-        caption: "The furnace heats the liquid polymer until it turns into ceramic. Somewhere between 900 and 1000 °C, the material starts to conduct electricity.",
-        explainer: {
-          title: "What is pyrolysis?",
-          text: "Pyrolysis is baking a material at high temperature without oxygen. A preceramic polymer like polycarbosilane cures into a solid, then converts into silicon carbide ceramic. The temperature profile controls its structure, and whether it conducts.",
-        },
-      },
-      approach: [
-        {
-          title: "Turned liquid polymer into ceramic",
-          text: "Took liquid PCS through degassing, curing, resting and pyrolysis, completing 10+ controlled runs between 800 and 1200 °C while varying the temperature, ramp rate and atmosphere.",
-        },
-        {
-          title: "Measured when it starts to conduct",
-          text: "Used four-point probe measurements on each run to track electrical conductivity against conversion temperature, then focused later trials on the range where it switched on.",
-        },
-        {
-          title: "Checked what it became, and how it heats",
-          text: "Used XRD to measure how much of the sample became silicon carbide, SEM to examine backbone-fiber and PCS-coating cross-sections, and RF heating at 200–300 W to see how conversion temperature affects electromagnetic coupling and temperature response.",
-          diagram: "xrd",
-          caption: "Left: the X-ray scan shows peaks that match silicon carbide. Right: the sample heats up inside a radio-frequency coil.",
-        },
-      ],
-      findings: [
-        "Measurable electrical conductivity switches on between 900 and 1000 °C, narrowing where the search for the lowest workable temperature needs to focus.",
-        "The converted material reached 92% silicon carbide phase purity, measured by XRD.",
       ],
     },
   }

@@ -2,7 +2,7 @@
 
 ## Thermal-switching battery composite (Samsung Semiconductor Research Fellowship)
 
-- Role: Samsung Semiconductor Research Fellow, January 2026 – present, with the Artie McFerrin Department of Chemical Engineering at Texas A&M.
+- Role: Samsung Semiconductor Research Fellow, January 2026 – December 2026, with the Artie McFerrin Department of Chemical Engineering at Texas A&M.
 - Goal: mitigate lithium-ion battery thermal runaway with a sprayable, passive thermal-switching composite.
 - How it is designed to work: the material conducts heat normally, then switches to insulating through indium phase change (melt-out) at high temperature. Calcium carbonate (CaCO3) releases CO2 to help suppress fire, and a retained titanium framework provides structural support.
 - What he did: ran the synthesis end to end — mixed CaCO3, indium and titanium nanowires, compacted pellets, and heat-treated them at 900 °C for 1 hour. Examined structure and conductive pathways with SEM cross-sections across 4+ prototype iterations.
@@ -77,12 +77,11 @@ Public: technical report (PDF on his portfolio), plain-English explainer, and op
 ## Silicon carbide from polymer precursors (Texas A&M)
 
 - Role: Undergraduate Researcher in the Green Lab, August 2025 – present, Artie McFerrin Department of Chemical Engineering, Texas A&M.
-- Goal: convert liquid polycarbosilane (PCS) into electrically conductive silicon carbide for RF susceptor applications (materials that heat up in a radio-frequency field), targeting the lowest pyrolysis temperature that still gives conductivity.
-- What he did: ran the synthesis end to end, from liquid PCS through degassing, curing, resting and pyrolysis; completed 10+ controlled runs at 800–1200 °C, varying temperature, ramp rate and atmosphere.
-- Varied temperature, ramp rate and atmosphere to identify conditions for electrical conductivity and RF susceptor performance.
-- Results: narrowed the onset of measurable electrical conductivity to pyrolysis temperatures between 900 and 1000 °C using four-point probe measurements, guiding later trials in that range.
-- Characterization: achieved 92% SiC phase purity, measured by XRD; examined backbone-fiber and PCS-coating cross-sections with SEM; measured ceramic yield with TGA; and evaluated RF heating at 200–300 W to see how conversion temperature affected electromagnetic coupling and temperature response.
-- Plain-English summary: he turns a liquid polymer into a ceramic by baking it, and works out how hot you need to bake it for the ceramic to conduct electricity, so it can be heated with radio waves.
+- Goal: fabricate electrically conductive silicon carbide (SiC) fibers from liquid polycarbosilane (PCS) for use as RF susceptors (materials that heat up in a radio-frequency field) in continuous materials processing.
+- What he did: established an end-to-end fiber fabrication process covering degassing, curing and pyrolysis; conducted 10+ controlled thermal processing campaigns at 800–1200 °C, varying ramp rate, temperature and atmosphere.
+- Results: identified the onset of electrical conductivity at 750–800 °C using four-point probe measurements, establishing a lower-temperature processing window for conductive SiC fiber fabrication.
+- Characterization: achieved 92% SiC phase purity, measured by XRD; characterized fiber morphology and coating integrity with SEM; measured ceramic yield with TGA; and evaluated roll-to-roll RF heating using a copper applicator at 100–200 MHz and 1–10 W.
+- Plain-English summary: he turns a liquid polymer into ceramic fibers by baking it, and found how low the bake temperature can go while the fibers still conduct electricity, so they can be heated with radio waves.
 
 ## Semiconductor materials processing
 
