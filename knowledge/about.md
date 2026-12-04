@@ -43,5 +43,5 @@
 
 ## Career goals
 
-- Seeking a Summer 2027 internship in battery and advanced-materials R&D, process development, or scale-up (from his resume).
+- Seeking a Summer 2028 internship in battery and advanced-materials R&D, process development, or scale-up (from his resume).
 - For other opportunities (e.g. co-ops or full-time roles), visitors should contact him directly.

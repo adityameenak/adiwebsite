@@ -269,17 +269,17 @@ function Stack({ on, t, m }) {
 }
 
 function Pyrolysis({ on, t }) {
-  const ty = (c) => 130 - ((c - 800) / 400) * 90; // 800 °C → y130, 1200 °C → y40
+  const ty = (c) => 130 - ((c - 700) / 500) * 90; // 700 °C → y130, 1200 °C → y40
   return (
     <>
       <line className="ln" x1="52" y1="150" x2="300" y2="150" />
       <line className="ln" x1="52" y1="26" x2="52" y2="150" />
       <motion.rect
-        className="f-soft" x="52" y={ty(1000)} width="248" height={ty(900) - ty(1000)}
+        className="f-soft" x="52" y={ty(800)} width="248" height={ty(750) - ty(800)}
         initial={{ opacity: 0 }} animate={on ? { opacity: 1 } : {}} transition={t(0.9, 0.6)}
       />
-      {/* centred between the heating and cooling slopes so the curve never crosses it */}
-      <text className="tx tx-acc" x="190" y={ty(1000) + 14} textAnchor="middle">ONSET 900–1000 °C</text>
+      {/* sits just above the band, centred between the heating and cooling slopes so the curve never crosses it */}
+      <text className="tx tx-acc" x="190" y={ty(800) - 6} textAnchor="middle">ONSET 750–800 °C</text>
       {[800, 1200].map((c) => (
         <g key={c}>
           <line className="ln" x1="48" y1={ty(c)} x2="52" y2={ty(c)} />
@@ -292,7 +292,7 @@ function Pyrolysis({ on, t }) {
         initial={{ pathLength: 0 }} animate={on ? { pathLength: 1 } : {}} transition={t(0.1, 1.4)}
       />
       <text className="tx" x="300" y="163" textAnchor="end">TIME →</text>
-      <text className="tx" x="58" y="163">liquid PCS → SiC ceramic</text>
+      <text className="tx" x="58" y="163">liquid PCS → SiC fiber</text>
       <text className="tx" x="58" y="34">TEMP</text>
     </>
   );
@@ -315,8 +315,8 @@ function Xrd({ on, t }) {
       {[0, 1, 2, 3].map((i) => (
         <ellipse key={i} className="ln" cx="260" cy={70 + i * 19} rx="32" ry="7" />
       ))}
-      <text className="tx" x="260" y="26" textAnchor="middle">RF COIL</text>
-      <text className="tx tx-acc" x="260" y="160" textAnchor="middle">200–300 W</text>
+      <text className="tx" x="260" y="26" textAnchor="middle">RF APPLICATOR</text>
+      <text className="tx tx-acc" x="260" y="160" textAnchor="middle">100–200 MHz · 1–10 W</text>
     </>
   );
 }
