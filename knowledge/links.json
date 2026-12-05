@@ -69,6 +69,12 @@
       "description": "Source code for CellTwin"
     },
     {
+      "id": "celltwin-pypi",
+      "label": "CellTwin on PyPI",
+      "href": "https://pypi.org/project/celltwin/",
+      "description": "The CellTwin package on PyPI (pip install celltwin)"
+    },
+    {
       "id": "switchable-barrier",
       "label": "View battery barrier project",
       "route": "/projects",

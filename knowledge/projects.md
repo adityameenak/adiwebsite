@@ -17,7 +17,7 @@
 
 ## CellTwin
 
-- A Python library that turns battery cycling data into calibrated equivalent-circuit models. Status: v0.2.0, alpha. MIT licence.
+- A Python library that turns battery cycling data into calibrated equivalent-circuit models. Status: version 0.3.0, alpha. MIT licence.
 - What it does: imports and checks raw cycling data, fits equivalent-circuit models with uncertainty and identifiability warnings, validates them on data not used for fitting, and estimates state of charge with an extended Kalman filter. It can also update capacity and resistance estimates from new measurements.
 - Caveat: this digital-twin layer (updating capacity and resistance from new measurements) is not yet validated: it did not pass a rehearsal against preset pass criteria.
 - Result: on public LG 18650HG2 data at 25 °C, the selected model cut median voltage error from 34.0 mV (simplest model) to 27.5 mV on seven drive cycles held out from fitting and model selection.
@@ -25,7 +25,8 @@
 - Engineering: about 600 automated tests, with CI on Linux, macOS and Windows.
 - Tech: Python 3.11+, NumPy, SciPy, pandas, Matplotlib, pytest, Ruff, mypy, MkDocs, GitHub Actions.
 - Data credit: LG 18650HG2 dataset, Kollmeyer, Naguib and Skells, McMaster University, CC BY 4.0.
-- Code: public on GitHub at github.com/adityameenak/CellTwin (MIT). It is not on PyPI, so there is no pip install command.
+- Code: public on GitHub at github.com/adityameenak/CellTwin (MIT).
+- Published on PyPI at pypi.org/project/celltwin. Install with `pip install celltwin`.
 
 ## Switchable Thermal Barriers Against Battery Runaway
 
