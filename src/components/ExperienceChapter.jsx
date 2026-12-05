@@ -4,6 +4,7 @@ import { experience } from '../data/content';
 import { useReveal } from '../hooks/useReveal';
 import StatRow from './StatRow';
 import RoleIcon from './experience/RoleIcon';
+import CompanyLogo from './experience/CompanyLogo';
 // Keep the diagrams and walkthroughs out of the home-page bundle.
 const Diagram = lazy(() => import('./experience/diagrams'));
 const ExperienceWalkthrough = lazy(() => import('./walkthrough/ExperienceWalkthrough'));
@@ -86,6 +87,7 @@ function RoleHeader({ job }) {
         </p>
         {job.summary && <p className="xp-head__story">{job.summary}</p>}
       </div>
+      <CompanyLogo names={job.logos} size="sm" className="xp-head__logo" />
     </header>
   );
 }
@@ -116,13 +118,20 @@ function RoleCard({ job }) {
   const [open, setOpen] = useState(false);
   const { dates } = splitPeriod(job.period);
   const hasCases = Boolean(job.cases);
-  const brief = !hasCases && !job.poster;
+  // A role with no cases or poster shows its logo in the header, so its body takes the full width.
+  const solo = !hasCases && !job.poster && Boolean(job.logos?.length);
+  const brief = !hasCases && !job.poster && !solo;
   return (
-    <article className={`xp-card${hasCases ? ' xp-card--cases' : ''}${brief ? ' xp-card--brief' : ''}`}>
+    <article className={`xp-card${hasCases || solo ? ' xp-card--cases' : ''}${brief ? ' xp-card--brief' : ''}`}>
       <div className="xp-card__body">
-        <p className="xp-card__org">{job.org} <IncomingBadge job={job} /></p>
-        <h3 className="xp-card__role">{job.role}</h3>
-        {joinMeta(dates, job.place) && <p className="xp-card__when">{joinMeta(dates, job.place)}</p>}
+        <div className="xp-card__top">
+          <div>
+            <p className="xp-card__org">{job.org} <IncomingBadge job={job} /></p>
+            <h3 className="xp-card__role">{job.role}</h3>
+            {joinMeta(dates, job.place) && <p className="xp-card__when">{joinMeta(dates, job.place)}</p>}
+          </div>
+          <CompanyLogo names={job.logos} />
+        </div>
         {job.blurb && <p className="xp-card__blurb">{job.blurb}</p>}
         {job.stats && <StatRow stats={job.stats} />}
       </div>
@@ -147,7 +156,7 @@ function RoleCard({ job }) {
           </span>
           <span className="wt-poster__cta">{PLAY_ICON} Watch how it works</span>
         </button>
-      ) : (
+      ) : solo ? null : (
         <span className="xp-card__mark" aria-hidden="true"><RoleIcon name={job.icon} size={40} /></span>
       )}
       {open && job.walkthrough && (
