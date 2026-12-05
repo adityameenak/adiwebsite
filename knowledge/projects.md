@@ -15,6 +15,18 @@
 - MCP server: the dataset is also available to AI assistants (Claude or any MCP-compatible assistant) through a public, read-only, rate-limited MCP endpoint, with tools to list schools/departments/topics, search and match faculty, get a professor's profile with most-cited papers, and fetch an outreach-email brief. It reuses the site's own search and matching code so results match the website.
 - Tech stack: Python crawlers (Playwright, BeautifulSoup); FastAPI + SQLAlchemy backend with a multi-tenant schema (each faculty record carries a university code); Vite + React + Tailwind front end; serverless API functions on Vercel.
 
+## CellTwin
+
+- A Python library that turns battery cycling data into calibrated equivalent-circuit models. Status: v0.2.0, alpha. MIT licence.
+- What it does: imports and checks raw cycling data, fits equivalent-circuit models with uncertainty and identifiability warnings, validates them on data not used for fitting, and estimates state of charge with an extended Kalman filter. It can also update capacity and resistance estimates from new measurements.
+- Caveat: this digital-twin layer (updating capacity and resistance from new measurements) is not yet validated: it did not pass a rehearsal against preset pass criteria.
+- Result: on public LG 18650HG2 data at 25 °C, the selected model cut median voltage error from 34.0 mV (simplest model) to 27.5 mV on seven drive cycles held out from fitting and model selection.
+- Result: at 10 to 40 °C, the Kalman filter tracked state of charge to about 1 % from a starting guess about 30 % off, compared against Coulomb counting.
+- Engineering: about 600 automated tests, with CI on Linux, macOS and Windows.
+- Tech: Python 3.11+, NumPy, SciPy, pandas, Matplotlib, pytest, Ruff, mypy, MkDocs, GitHub Actions.
+- Data credit: LG 18650HG2 dataset, Kollmeyer, Naguib and Skells, McMaster University, CC BY 4.0.
+- The repository is private and the package is not on PyPI, so there is no public link or install command to share yet.
+
 ## Switchable Thermal Barriers Against Battery Runaway
 
 - A research simulation and technical report; see research.md for details.
