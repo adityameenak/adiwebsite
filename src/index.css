@@ -681,6 +681,7 @@
 .shelf__media { display: block; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
 .shelf__media img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 600ms var(--ease-out); }
 a.shelf__item:hover .shelf__media img { transform: scale(1.03); }
+.shelf__credit { margin: -8px 0 12px; font-family: var(--mono); font-size: 10.5px; line-height: 1.5; letter-spacing: 0.02em; color: var(--muted); }
 .shelf__title { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: -0.01em; color: var(--ink); transition: color 160ms; }
 .shelf__arrow { color: var(--muted); transition: transform 200ms var(--ease-out), color 160ms; }
 a.shelf__item:hover .shelf__title { color: var(--accent); }

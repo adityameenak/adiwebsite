@@ -107,6 +107,7 @@ function ShelfProject({ project }) {
       <span className="shelf__media">
         <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
       </span>
+      {project.imageCredit && <p className="shelf__credit">{project.imageCredit}</p>}
       <p className="meta">{project.type || project.category}{project.status ? ` · ${project.status}` : ''}</p>
       <h3 className="shelf__title">
         {project.title}

@@ -56,6 +56,13 @@
       "description": "The live STEM Research Finder site"
     },
     {
+      "id": "celltwin",
+      "label": "View CellTwin",
+      "route": "/projects",
+      "section": "project-celltwin",
+      "description": "Project card for CellTwin, his battery modeling Python library"
+    },
+    {
       "id": "switchable-barrier",
       "label": "View battery barrier project",
       "route": "/projects",

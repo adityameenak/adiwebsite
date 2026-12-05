@@ -305,6 +305,22 @@ export const projects = [
     githubUrl: null,
   },
   {
+    id: 8,
+    title: "CellTwin",
+    description: "A Python library that turns battery cycling data into calibrated equivalent-circuit models. CellTwin imports and checks raw cycling data, fits equivalent-circuit models with uncertainty and identifiability warnings, validates them on data not used for fitting, and estimates state of charge with an extended Kalman filter. It can also update capacity and resistance estimates from new measurements. This digital-twin layer is not yet validated: it did not pass a rehearsal against preset pass criteria.",
+    shortDescription: "A Python library that turns battery cycling data into calibrated equivalent-circuit models. On held-out LG 18650HG2 drive cycles at 25 °C, the selected model cut median voltage error to 27.5 mV, from 34.0 mV for the simplest model.",
+    image: { src: "/images/projects/celltwin.jpg", alt: "Chart: on a 25 °C UDDS drive cycle, the extended Kalman filter's state-of-charge estimate starts from a 0.5 guess and converges on the Coulomb-counting reference near 0.8" },
+    imageCredit: "Data: LG 18650HG2 dataset, Kollmeyer, Naguib and Skells, McMaster University, CC BY 4.0",
+    type: "Python library · Battery modeling",
+    tags: ["Python", "NumPy", "SciPy", "Battery Modeling"],
+    category: "research",
+    featured: true,
+    status: "v0.2.0 alpha",
+    // The repository is private and the package is not on PyPI: no link until it is public.
+    demoUrl: null,
+    githubUrl: null,
+  },
+  {
     id: 1,
     title: "Sustainapath",
     description: "Built an AI-driven platform that analyzes chemical and industrial workflows, identifies inefficiencies, and suggests optimized process improvements with sustainability, cost, and time considerations.",
