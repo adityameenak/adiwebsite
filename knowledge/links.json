@@ -63,6 +63,12 @@
       "description": "Project card for CellTwin, his battery modeling Python library"
     },
     {
+      "id": "celltwin-code",
+      "label": "CellTwin on GitHub",
+      "href": "https://github.com/adityameenak/CellTwin",
+      "description": "Source code for CellTwin"
+    },
+    {
       "id": "switchable-barrier",
       "label": "View battery barrier project",
       "route": "/projects",

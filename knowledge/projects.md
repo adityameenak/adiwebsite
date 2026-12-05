@@ -25,7 +25,7 @@
 - Engineering: about 600 automated tests, with CI on Linux, macOS and Windows.
 - Tech: Python 3.11+, NumPy, SciPy, pandas, Matplotlib, pytest, Ruff, mypy, MkDocs, GitHub Actions.
 - Data credit: LG 18650HG2 dataset, Kollmeyer, Naguib and Skells, McMaster University, CC BY 4.0.
-- The repository is private and the package is not on PyPI, so there is no public link or install command to share yet.
+- Code: public on GitHub at github.com/adityameenak/CellTwin (MIT). It is not on PyPI, so there is no pip install command.
 
 ## Switchable Thermal Barriers Against Battery Runaway
 

@@ -316,9 +316,9 @@ export const projects = [
     category: "research",
     featured: true,
     status: "v0.2.0 alpha",
-    // The repository is private and the package is not on PyPI: no link until it is public.
+    // Not on PyPI: link the repository, never a pip install line.
     demoUrl: null,
-    githubUrl: null,
+    githubUrl: "https://github.com/adityameenak/CellTwin",
   },
   {
     id: 1,
