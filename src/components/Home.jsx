@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import './Home.css';
 
@@ -11,7 +10,7 @@ const Home = () => {
           Innovating at the intersection of Chemical Engineering, Sustainable Energy, and AI.
         </p>
         <p className="hero-description">
-          Welcome to my personal portfolio. I'm a passionate problem-solver, driven to develop sustainable and intelligent solutions for complex engineering challenges.
+          Welcome to my personal portfolio. I’m a passionate problem-solver, driven to develop sustainable and intelligent solutions for complex engineering challenges.
         </p>
         <Link to="/projects" className="hero-button">
           Explore My Work

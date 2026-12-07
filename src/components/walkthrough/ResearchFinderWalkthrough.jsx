@@ -174,9 +174,9 @@ function Outreach({ progress }) {
   return (
     <div className="wt-email">
       <ul className="wt-email__sources">
-        <li>Prof. A's research</li>
+        <li>Prof. A’s research</li>
         <li>Their recent papers</li>
-        <li>Student's resume</li>
+        <li>Student’s resume</li>
       </ul>
       <div className="wt-email__draft">
         <p className="wt-email__subject"><span>Subject</span> {EMAIL.subject}</p>

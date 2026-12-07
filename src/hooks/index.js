@@ -4,4 +4,4 @@
  */
 
 export { useReducedMotion } from './useReducedMotion';
-export { LenisProvider, useLenis, useScrollTo, useLenisControl } from './useLenis';
+export { useLenis, useScrollTo, useLenisControl } from './useLenis';

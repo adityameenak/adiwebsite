@@ -66,7 +66,7 @@ export default function Contact() {
           </motion.h2>
 
           <motion.p variants={itemVariants} className="text-lg text-gray-600 mb-8">
-            I'm always open to discussing research opportunities, collaborative
+            I’m always open to discussing research opportunities, collaborative
             projects, or just connecting about semiconductors and sustainable energy.
           </motion.p>
 

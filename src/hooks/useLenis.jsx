@@ -1,13 +1,9 @@
 /**
  * Scrolling is native. The site used Lenis smooth scrolling, which eased every
  * wheel tick over 1.2s and made the page feel slow, so it was removed. These
- * exports stay so existing pages keep compiling; scrollTo uses the browser's
+ * hooks stay so existing imports keep working; scrollTo uses the browser's
  * own smooth scrolling (instant with reduced motion).
  */
-
-export function LenisProvider({ children }) {
-  return children;
-}
 
 export function useLenis() {
   return null;
@@ -33,5 +29,3 @@ export function useScrollTo() {
 export function useLenisControl() {
   return { stop: () => {}, start: () => {} };
 }
-
-export default LenisProvider;

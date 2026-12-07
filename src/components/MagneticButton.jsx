@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { motion, useSpring, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useSpring } from 'framer-motion';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 /**
@@ -20,7 +20,6 @@ export default function MagneticButton({
 }) {
   const ref = useRef(null);
   const reducedMotion = useReducedMotion();
-  const [isHovered, setIsHovered] = useState(false);
 
   // Spring configuration for smooth movement
   const springConfig = { stiffness: 150, damping: 15, mass: 0.1 };
@@ -47,14 +46,12 @@ export default function MagneticButton({
   };
 
   const handleMouseEnter = () => {
-    setIsHovered(true);
     if (!reducedMotion) {
       scale.set(1.02);
     }
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
     x.set(0);
     y.set(0);
     scale.set(1);
