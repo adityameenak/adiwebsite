@@ -15,7 +15,7 @@ const PHOTOS = [
   { src: 'beach-sunset.jpg', place: 'Indian Shores · Florida', w: 1570, h: 1040, alt: 'The sun setting over the Gulf of Mexico at Indian Shores, Florida, its reflection running up the wet sand' },
   { src: 'cappadocia-chimneys.jpg', place: 'Cappadocia · Türkiye', w: 1570, h: 1040, alt: 'Rock formations in Cappadocia lit gold at dusk, with snow on the ground' },
   { src: 'vienna-stephansplatz.jpg', place: 'Stephansplatz · Vienna', w: 1736, h: 1040, alt: 'A green-domed old building between glass towers at Stephansplatz, Vienna' },
-  { src: 'shrine-barrels.jpg', place: 'Japan', w: 689, h: 1040, alt: 'A wall of decorated sake barrels beside a path at a shrine in Japan' },
+  { src: 'shrine-barrels.jpg', place: 'Meiji Jingu · Tokyo', w: 689, h: 1040, alt: 'A wall of decorated sake barrels beside a path at Meiji Jingu shrine in Tokyo' },
   { src: 'santorini.jpg', place: 'Santorini · Greece', w: 542, h: 360, alt: 'White houses and blue domes stacked on the cliffs of Santorini' },
   { src: 'istanbul-bosphorus.jpg', place: 'Istanbul · Türkiye', w: 1570, h: 1040, alt: 'Gulls and a Turkish flag over the Istanbul waterfront at sunset, with a ferry in the foreground' },
   { src: 'lakeside-pavilion.jpg', place: 'Nara · Japan', w: 689, h: 1040, alt: 'A Japanese pavilion reflected in a still pond in Nara, with green hills behind' },
