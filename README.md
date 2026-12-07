@@ -69,25 +69,29 @@ All website content is centralized in `src/data/content.js`. Edit this file to u
 
 ```
 portfolio-website/
+├── api/                     # Vercel serverless function for adi.ai
+├── knowledge/               # adi.ai's knowledge base (Markdown + links.json)
+├── public/                  # Images, favicons, resume, papers
 ├── src/
-│   ├── components/          # React components
-│   │   ├── Navigation.jsx   # Top navigation bar
-│   │   ├── Hero.jsx         # Hero section
-│   │   ├── About.jsx        # About section
-│   │   ├── Projects.jsx     # Projects showcase
-│   │   ├── Experience.jsx   # Work experience
-│   │   ├── Writing.jsx      # Writing section
-│   │   ├── Leadership.jsx   # Leadership activities
-│   │   ├── Resume.jsx       # Resume viewer
-│   │   ├── Contact.jsx      # Contact form
-│   │   └── Footer.jsx       # Footer
+│   ├── components/
+│   │   ├── SparseHeader.jsx       # Top bar: wordmark, nav, theme toggle
+│   │   ├── IntroOverlay.jsx       # First-visit intro
+│   │   ├── HeroChapter.jsx        # Home page hero
+│   │   ├── ProjectsChapter.jsx    # Projects grid
+│   │   ├── ExperienceChapter.jsx  # Experience cards
+│   │   ├── EducationChapter.jsx   # Education
+│   │   ├── FooterContact.jsx      # Contact footer
+│   │   ├── StatRow.jsx
+│   │   ├── assistant/             # adi.ai launcher and chat panel
+│   │   ├── experience/            # Company logos, role icons, diagrams
+│   │   └── walkthrough/           # Project and experience walkthroughs
+│   ├── pages/               # Projects, Experience, Education, Contact
+│   ├── hooks/               # useTheme, useReveal, useReducedMotion
 │   ├── data/
 │   │   └── content.js       # All website content
-│   ├── hooks/
-│   │   └── useScrollAnimation.js  # Scroll animation hook
-│   ├── App.jsx              # Main app component
+│   ├── App.jsx              # Routes
 │   ├── main.jsx             # App entry point
-│   └── index.css            # Global styles
+│   └── index.css            # Theme tokens and global styles
 ├── index.html               # HTML template
 ├── tailwind.config.js       # Tailwind configuration
 └── vite.config.js           # Vite configuration
