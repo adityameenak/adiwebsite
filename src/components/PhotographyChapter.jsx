@@ -23,7 +23,7 @@ const PHOTOS = [
   { src: 'vienna-st-stephens.jpg', place: 'St. Stephen’s · Vienna', w: 1570, h: 1040, alt: 'The Gothic spires and arches of St. Stephen’s Cathedral in Vienna at dusk' },
   { src: 'sensoji-day.jpg', place: 'Senso-ji · Tokyo', w: 360, h: 542, alt: 'Senso-ji’s five-storey pagoda under an overcast sky in Tokyo' },
   { src: 'beach-dusk.jpg', place: 'Indian Shores · Florida', w: 1570, h: 1040, alt: 'Waves rolling onto the beach at Indian Shores, Florida, under an orange and blue sky after sunset' },
-  { src: 'cafe-at-night.jpg', place: 'Greece', w: 542, h: 360, alt: 'A corner café at night with fairy lights on its balcony and a glowing blue sign' },
+  { src: 'cafe-at-night.jpg', place: 'Monastiraki · Athens', w: 542, h: 360, alt: 'A corner café at night in Monastiraki, near the Acropolis in Athens, with fairy lights on its balcony and a glowing blue sign' },
 ];
 
 function Strip({ hidden, load }) {
