@@ -786,10 +786,16 @@ a.shelf__item:hover .shelf__arrow { color: var(--accent); transform: translate(2
 }
 .photo-strip__track { display: flex; width: max-content; }
 .photo-strip__set { display: flex; gap: 14px; padding-right: 14px; margin: 0; list-style: none; }
+.photo-strip__set figure { display: flex; flex-direction: column; margin: 0; }
 .photo-strip__set img {
   display: block; height: var(--strip-h); width: auto;
   border-radius: var(--radius-lg); background: var(--surface);
   user-select: none;
+}
+/* width: 0 + min-width: 100% keeps the caption to its photo's width, so it wraps under narrow portraits. */
+.photo-strip__set figcaption {
+  width: 0; min-width: 100%; margin-top: 10px;
+  font-family: var(--mono); font-size: 12px; line-height: 1.4; color: var(--muted);
 }
 @media (prefers-reduced-motion: no-preference) {
   .photo-strip__track { animation: photo-drift 108s linear infinite; }
