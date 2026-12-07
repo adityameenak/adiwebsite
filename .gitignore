@@ -25,3 +25,6 @@ dist-ssr
 
 # design inspector output
 .taste-skill/
+
+# Camera originals; the site uses resized copies in public/images/photography
+Photos/

@@ -3,6 +3,7 @@ import HeroChapter from './components/HeroChapter';
 import ExperienceChapter from './components/ExperienceChapter';
 import ProjectsChapter from './components/ProjectsChapter';
 import EducationChapter from './components/EducationChapter';
+import PhotographyChapter from './components/PhotographyChapter';
 import FooterContact from './components/FooterContact';
 import IntroOverlay from './components/IntroOverlay';
 
@@ -16,6 +17,7 @@ export default function App() {
         <ExperienceChapter variant="compact" />
         <ProjectsChapter />
         <EducationChapter />
+        <PhotographyChapter />
       </main>
       <FooterContact />
     </div>
