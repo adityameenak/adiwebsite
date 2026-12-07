@@ -35,14 +35,14 @@ function ContactSection() {
 
         <figure className="contact-photo" data-reveal style={{ '--i': 3 }}>
           <img
-            src="/images/ring-day.jpg"
-            alt="Adi giving a thumbs up and showing his Aggie Ring by the lake at Texas A&M"
-            width="750"
-            height="1000"
+            src="/images/istanbul.jpg"
+            alt="Adi holding a camera in Taksim Square, Istanbul, with Taksim Mosque behind him"
+            width="768"
+            height="1024"
             loading="lazy"
             decoding="async"
           />
-          <figcaption>Aggie Ring Day · Texas A&amp;M</figcaption>
+          <figcaption>Taksim Square · Istanbul</figcaption>
         </figure>
       </div>
     </section>
