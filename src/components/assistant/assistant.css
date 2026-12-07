@@ -3,8 +3,8 @@
    Uses the site's theme tokens (index.css) so it follows light/dark mode.
    ============================================ */
 
-:root { --adi-mark-bg: #7d2a2a; --adi-shadow: 0 18px 48px -12px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.06); }
-:root[data-theme='dark'] { --adi-mark-bg: #9b3a35; --adi-shadow: 0 18px 48px -12px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.3); }
+:root { --adi-shadow: 0 18px 48px -12px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.06); }
+:root[data-theme='dark'] { --adi-mark-ring: #4a4339; --adi-shadow: 0 18px 48px -12px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.3); }
 
 /* ── Launcher ─────────────────────────────── */
 .adi-launcher {
