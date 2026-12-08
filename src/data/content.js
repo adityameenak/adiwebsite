@@ -119,8 +119,8 @@ export const experience = [
     company: "Artie McFerrin Department of Chemical Engineering, Texas A&M University",
     period: "College Station, TX • Aug 2025 – Present",
     description: [
-      "Fabricated electrically conductive silicon carbide (SiC) fibers from liquid polycarbosilane (PCS) for use as RF susceptors in continuous materials processing",
-      "Established an end-to-end fiber fabrication process encompassing degassing, curing, and pyrolysis; conducted 10+ controlled thermal processing campaigns at 800–1200 °C, varying ramp rate, temperature, and atmosphere",
+      "Synthesized electrically conductive, stoichiometric silicon carbide (SiC) fibers from liquid polycarbosilane (PCS) for use as RF susceptors in continuous materials processing",
+      "Established an end-to-end polymer-derived ceramic fabrication process encompassing degassing, curing, and pyrolysis; conducted 10+ controlled thermal processing campaigns at 800–1200 °C, varying ramp rate, temperature, and atmosphere",
       "Identified the onset of electrical conductivity at 750–800 °C using four-point probe measurements, establishing a lower-temperature processing window for conductive SiC fiber fabrication",
       "Achieved 92% SiC phase purity via XRD, characterized fiber morphology and coating integrity via SEM, and evaluated roll-to-roll RF heating using a copper applicator at 100–200 MHz and 1–10 W"
     ],

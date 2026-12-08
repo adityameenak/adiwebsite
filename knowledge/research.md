@@ -77,8 +77,8 @@ Public: technical report (PDF on his portfolio), plain-English explainer, and op
 ## Silicon carbide from polymer precursors (Texas A&M)
 
 - Role: Undergraduate Researcher in the Green Lab, August 2025 – present, Artie McFerrin Department of Chemical Engineering, Texas A&M.
-- Goal: fabricate electrically conductive silicon carbide (SiC) fibers from liquid polycarbosilane (PCS) for use as RF susceptors (materials that heat up in a radio-frequency field) in continuous materials processing.
-- What he did: established an end-to-end fiber fabrication process covering degassing, curing and pyrolysis; conducted 10+ controlled thermal processing campaigns at 800–1200 °C, varying ramp rate, temperature and atmosphere.
+- Goal: synthesize electrically conductive, stoichiometric silicon carbide (SiC) fibers from liquid polycarbosilane (PCS) for use as RF susceptors (materials that heat up in a radio-frequency field) in continuous materials processing.
+- What he did: established an end-to-end polymer-derived ceramic fabrication process covering degassing, curing and pyrolysis; conducted 10+ controlled thermal processing campaigns at 800–1200 °C, varying ramp rate, temperature and atmosphere.
 - Results: identified the onset of electrical conductivity at 750–800 °C using four-point probe measurements, establishing a lower-temperature processing window for conductive SiC fiber fabrication.
 - Characterization: achieved 92% SiC phase purity, measured by XRD; characterized fiber morphology and coating integrity with SEM; measured ceramic yield with TGA; and evaluated roll-to-roll RF heating using a copper applicator at 100–200 MHz and 1–10 W.
 - Plain-English summary: he turns a liquid polymer into ceramic fibers by baking it, and found how low the bake temperature can go while the fibers still conduct electricity, so they can be heated with radio waves.
