@@ -293,7 +293,7 @@ export const projects = [
     title: "STEM Research Finder",
     description: "Co-founded a research-discovery platform that matches students to faculty by research interest, and lead its development. Grew it to 3,000+ users and expanded it from Texas A&M into a multi-tenant platform indexing 9,088 STEM faculty across 9 universities, including Rice, UT Austin, MIT and Harvard, each with its own institutional branding. Python data pipelines extract and standardize faculty research profiles, deduplicate records and automate index updates; resume-based matching and personalized outreach drafting connect students with relevant labs.",
     shortDescription: "A search engine for undergrad research. Students search faculty by topic, get matched to labs from their resume, and draft a personal outreach email instead of trawling department pages.",
-    image: { src: "/images/projects/research-finder.jpg", alt: "STEM Research Finder faculty search at Texas A&M" },
+    image: { src: "/images/projects/research-finder.jpg", alt: "STEM Research Finder homepage with its title and a US map highlighting the states with available universities" },
     stats: [["9,088", "faculty indexed"], ["9", "universities"], ["3,000+", "users, no paid marketing"]],
     lead: true,
     walkthrough: "researchFinder",
