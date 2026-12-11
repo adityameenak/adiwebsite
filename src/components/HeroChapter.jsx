@@ -60,7 +60,7 @@ export default function HeroChapter() {
 
       <div className="frame">
         <div className="now">
-          <h2 className="now__title">Currently</h2>
+          <h2 className="now__title">Now</h2>
           <ul className="now__list">
             {about.currently.map((item) => <li key={item}>{item}</li>)}
           </ul>

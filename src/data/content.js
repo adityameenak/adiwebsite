@@ -15,9 +15,9 @@ export const about = {
     "Here you'll find tools I've built for research discovery, chemical process optimization, and energy analytics, along with my research and writing on semiconductors and energy.",
   ],
   currently: [
-    "Building heat-switching battery materials as a Samsung Semiconductor Research Fellow",
-    "Turning polymers into conductive silicon carbide at Texas A&M",
-    "Writing about semiconductors and energy on Substack",
+    "Cell Engineering at Tesla, starting January 2027",
+    "Computational materials science and battery modeling",
+    "Independent research, software, and writing",
   ],
 };
 
