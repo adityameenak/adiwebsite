@@ -23,8 +23,10 @@ export default function HeroChapter() {
             why they behave the way they do, and how far we can push them.
           </p>
           <p className="hero__body">
-            My work moves between the lab and the computer, spanning materials research, semiconductor manufacturing,
-            battery safety and scientific computing.
+            My work spans battery R&amp;D, semiconductor manufacturing and design, and experimental and computational
+            materials research. I&rsquo;m particularly interested in the intersection of deep tech and entrepreneurship,
+            and how advances in science and engineering can translate into meaningful technological and commercial
+            breakthroughs.
           </p>
 
           <div className="hero__actions">
