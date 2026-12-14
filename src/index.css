@@ -124,237 +124,11 @@
    COMPONENTS
    ============================================ */
 
-@layer components {
-  /* Container — max 1280px centered, generous padding */
-  .container-wide {
-    @apply mx-auto px-6 sm:px-10 lg:px-14;
-    max-width: 1280px;
-  }
-
-  .container-narrow {
-    @apply mx-auto px-6 sm:px-10 lg:px-14;
-    max-width: 800px;
-  }
-
-  /* Section rhythm — 96px per Clay DESIGN.md */
-  .section-padding {
-    padding-top: 96px;
-    padding-bottom: 96px;
-  }
-
-  /* Display headline — Inter 500, tight negative tracking */
-  .headline-display-xl {
-    font-size: 72px;
-    font-weight: 500;
-    line-height: 1.0;
-    letter-spacing: -2.5px;
-    color: #0a0a0a;
-  }
-
-  .headline-display-lg {
-    font-size: 56px;
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -2px;
-    color: #0a0a0a;
-  }
-
-  .headline-display-md {
-    font-size: 40px;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -1px;
-    color: #0a0a0a;
-  }
-
-  /* Legacy alias — keeps existing components compiling */
-  .headline-editorial {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-    color: #0a0a0a;
-  }
-
-  /* Top nav */
-  .wordmark {
-    font-size: 15px;
-    font-weight: 600;
-    color: #0a0a0a;
-    letter-spacing: 0;
-  }
-
-  /* ── Buttons ── */
-  .btn {
-    @apply inline-flex items-center justify-center
-           font-semibold transition-all duration-200
-           focus-visible:outline-none focus-visible:ring-2
-           focus-visible:ring-ink focus-visible:ring-offset-2
-           focus-visible:ring-offset-canvas;
-    font-size: 14px;
-    line-height: 1;
-    height: 44px;
-  }
-
-  /* Primary — near-black, white text, 12px radius */
-  .btn-primary {
-    @apply btn px-5 rounded-md;
-    background: var(--ink);
-    color: var(--on-ink);
-  }
-  .btn-primary:hover { background: var(--accent); }
-  .btn-primary:active { transform: scale(0.98); }
-
-  /* Secondary — cream with hairline */
-  .btn-secondary {
-    @apply btn px-5 rounded-md border;
-    background: transparent;
-    color: var(--ink);
-    border-color: var(--rule);
-  }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-  .btn-secondary:active { transform: scale(0.98); }
-
-  /* On-color — white button over brand-colored cards */
-  .btn-on-color {
-    @apply btn px-5 rounded-md;
-    background: #f6f6f7;
-    color: #0a0a0a;
-  }
-  .btn-on-color:hover { background: #ffffff; }
-
-  /* Ghost */
-  .btn-ghost {
-    @apply btn px-4 rounded-md;
-    background: transparent;
-    color: #6a6a6a;
-  }
-  .btn-ghost:hover { background: #f5f0e0; color: #0a0a0a; }
-
-  /* Legacy aliases — keeps existing components compiling */
-  .btn-ghost-dark { @apply btn-ghost; }
-
-  /* ── Cards ── */
-
-  /* Base cream card — hairline border, no shadow */
-  .card {
-    background: #f5f0e0;
-    border: 1px solid #e5e5e5;
-    border-radius: 16px;
-    @apply transition-all duration-200;
-  }
-
-  .card-hover:hover {
-    border-color: #0a0a0a;
-  }
-
-  /* Feature card variants — branded saturated fills */
-  .feature-card {
-    border-radius: 24px;
-    padding: 32px;
-    @apply transition-all duration-200;
-  }
-
-  .feature-card-teal     { background: #1a3a3a; color: #ffffff; }
-  .feature-card-lavender { background: #b8a4ed; color: #0a0a0a; }
-  .feature-card-ochre    { background: #e8b94a; color: #0a0a0a; }
-  .feature-card-peach    { background: #ffb084; color: #0a0a0a; }
-  .feature-card-pink     { background: #ff4d8b; color: #ffffff; }
-  .feature-card-cream    { background: #f5f0e0; color: #0a0a0a; border: 1px solid #e5e5e5; }
-
-  /* Product mockup card */
-  .glass-card {
-    background: #f6f6f7;
-    border: 1px solid #e5e5e5;
-    border-radius: 16px;
-  }
-
-  /* ── Tags / badges ── */
-  .tag {
-    @apply inline-flex items-center;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    font-size: 13px;
-    font-weight: 500;
-    background: #f5f0e0;
-    color: #0a0a0a;
-    border: 1px solid #e5e5e5;
-  }
-
-  .tag-accent {
-    background: #f5f0e0;
-    color: #0a0a0a;
-    border-color: #e5e5e5;
-  }
-
-  /* ── Filter tabs — category-tab style ── */
-  .filter-pill {
-    padding: 8px 16px;
-    border-radius: 9999px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #6a6a6a;
-    background: transparent;
-    border: 1px solid #e5e5e5;
-    cursor: pointer;
-    @apply transition-all duration-150;
-  }
-  .filter-pill:hover { color: #0a0a0a; border-color: #0a0a0a; }
-
-  .filter-pill-active {
-    background: #f5f0e0;
-    color: #0a0a0a;
-    border-color: #e5e5e5;
-  }
-
-  /* ── Status badges ── */
-  .status-completed {
-    @apply inline-flex items-center gap-1.5;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    font-size: 12px;
-    font-weight: 600;
-    background: #f5f0e0;
-    color: #0a0a0a;
-    border: 1px solid #e5e5e5;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .status-in-progress {
-    @apply inline-flex items-center gap-1.5;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    font-size: 12px;
-    font-weight: 600;
-    background: #faf5e8;
-    color: #3a3a3a;
-    border: 1px solid #e8b94a;
-  }
-
-  .status-live {
-    @apply inline-flex items-center gap-1.5;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    font-size: 12px;
-    font-weight: 600;
-    background: #f5f0e0;
-    color: #0a0a0a;
-    border: 1px solid #e5e5e5;
-  }
-
-  /* Legacy dots */
-  .progress-dot { @apply w-2 h-2 rounded-full bg-neutral-300 transition-all duration-300; }
-  .progress-dot-active { background: #0a0a0a; transform: scale(1.25); }
-}
-
 /* ============================================
    UTILITIES
    ============================================ */
 
 @layer utilities {
-  .text-balance { text-wrap: balance; }
-
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
       animation-duration: 0.01ms !important;
@@ -363,62 +137,6 @@
       scroll-behavior: auto !important;
     }
   }
-
-  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  .hide-scrollbar::-webkit-scrollbar { display: none; }
-
-  /* Gradient text */
-  .text-gradient {
-    background: linear-gradient(135deg, #0a0a0a 0%, #3a3a3a 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Ink underline animation */
-  .link-underline { @apply relative; }
-  .link-underline::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 0; height: 1px;
-    background: #0a0a0a;
-    @apply transition-all duration-300;
-  }
-  .link-underline:hover::after { width: 100%; }
-
-  /* Clip reveal */
-  .clip-reveal { clip-path: inset(0 100% 0 0); transition: clip-path 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-  .clip-reveal-active { clip-path: inset(0 0% 0 0); }
-
-  /* Mask gradient */
-  .mask-gradient-bottom {
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  }
-
-  /* Section hairline divider */
-  .section-divider {
-    @apply w-full h-px;
-    background: linear-gradient(to right, transparent, #e5e5e5, transparent);
-  }
-
-  /* Fine grid texture */
-  .fine-grid {
-    background-image:
-      linear-gradient(to right,  rgba(0,0,0,0.018) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0,0,0,0.018) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-
-  .dot-grid {
-    background-image: radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  /* Legacy dark bg utilities */
-  .bg-white\/8  { background: rgba(255,255,255,0.08); }
-  .bg-white\/12 { background: rgba(255,255,255,0.12); }
 }
 
 
@@ -463,6 +181,7 @@
 }
 .icon-btn:hover { color: var(--ink); background: var(--surface); }
 
+.tag { font-weight: 500; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .tag, .chip, .mono-chip {
   display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
@@ -755,6 +474,14 @@ a.shelf__item:hover .shelf__arrow { color: var(--accent); transform: translate(2
 .site-footer__links a { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; color: var(--body); text-decoration: none; }
 .site-footer__links a:hover { color: var(--accent); }
 .footer-social { color: var(--muted); }
+/* Below this width the floating assistant button would sit on the footer links. */
+@media (max-width: 1399px) { .site-footer { padding-bottom: 76px; } }
+
+/* Taller click and tap targets for small text links, with no change in layout */
+.hero__socials a, .section-link, .site-footer__links a, .case__link,
+.rs-poster__head a, .xp-tile__cta--inline { position: relative; }
+.hero__socials a::before, .section-link::before, .site-footer__links a::before, .case__link::before,
+.rs-poster__head a::before, .xp-tile__cta--inline::before { content: ''; position: absolute; inset: -4px 0; }
 
 /* ── Contact page ── */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 320px); justify-content: space-between; align-items: center; gap: 48px; }
@@ -837,9 +564,7 @@ a.shelf__item:hover .shelf__arrow { color: var(--accent); transform: translate(2
 .xp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-left: 62px; }
 .case {
   display: flex; flex-direction: column; border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--card); overflow: hidden;
-  transition: transform 200ms var(--ease-out);
 }
-.case:hover { transform: translateY(-3px); }
 .case__figure { margin: 0; background: var(--bg); border-bottom: 1px solid var(--rule); padding: 16px 18px 14px; }
 .case__caption { margin-top: 8px; font-size: var(--step-small); line-height: 1.5; color: var(--muted); }
 .case__explainer { margin-top: 16px; border-radius: var(--radius); background: var(--bg); }

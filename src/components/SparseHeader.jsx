@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { personalInfo } from '../data/content';
 import { useTheme } from '../hooks/useTheme';
@@ -20,7 +20,21 @@ export default function SparseHeader() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const menuToggleRef = useRef(null);
+
   useEffect(() => { setMobileOpen(false); }, [location.pathname]);
+
+  // Escape closes the mobile menu and returns focus to its button.
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setMobileOpen(false);
+      menuToggleRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
 
   // A rule appears under the bar once the page has moved (one passive listener, no per-frame work).
   useEffect(() => {
@@ -73,6 +87,7 @@ export default function SparseHeader() {
           </button>
 
           <button
+            ref={menuToggleRef}
             type="button"
             className="menu-toggle"
             onClick={() => setMobileOpen((o) => !o)}
@@ -88,7 +103,14 @@ export default function SparseHeader() {
         <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
           <div className="frame">
             {NAV_LINKS.map((link) => (
-              <a key={link.label} href={link.href} onClick={(e) => go(e, link.href)}>{link.label}</a>
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => go(e, link.href)}
+                aria-current={location.pathname === link.href ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
             ))}
             <a href={RESUME_PDF} target="_blank" rel="noopener noreferrer">Resume</a>
             <a href={`mailto:${personalInfo.email}`}>Email</a>
