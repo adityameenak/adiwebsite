@@ -264,11 +264,37 @@ export const experience = [
   }
 ];
 
-// Hardcoded placeholder projects
 export const projects = [
+  {
+    id: 9,
+    title: "Lunar Regolith Battery",
+    slug: "lunar-regolith-battery",
+    summary: "An iron–oxygen battery for the 354-hour lunar night. NASA ORBIT Phase 1 submission.",
+    field: "Electrochemistry · Heat transfer · Python",
+    meta: "Team MeronTech · NASA ORBIT Challenge Phase 1 submission · 2026",
+    shortDescription: "A base on the Moon has to stay powered through a night 354 hours long. Our team proposes a solid-oxide iron–oxygen battery built from the iron and oxygen a lunar oxygen plant already produces. I built the simulation studio that shows how it works.",
+    links: [
+      { label: "Phase 1 paper", href: "/papers/lrb-orbit-phase1-overview.pdf" },
+    ],
+  },
+  {
+    id: 10,
+    title: "Refraction AI",
+    slug: "refraction-ai",
+    summary: "An applicant tracker that quotes the resume lines proving each requirement, with no scores and no ranking.",
+    field: "Hiring software · Co-founder · Pilot",
+    type: "Hiring software · Co-founder",
+    status: "Pilot",
+    shortDescription: "An applicant tracker for small teams hiring interns and juniors. For each requirement it quotes the resume lines that prove it, and when something is missing it asks the candidate instead of guessing. No scores and no ranking: a rules-based engine, with no AI model at runtime.",
+    links: [{ label: "refractionai.tech", href: "https://refractionai.tech/" }],
+    demoUrl: "https://refractionai.tech/",
+  },
   {
     id: 5,
     title: "Switchable Thermal Barriers Against Battery Runaway",
+    slug: "switchable-thermal-barriers",
+    summary: "A simulated battery pack testing a barrier that carries heat away in normal use and insulates when a cell fails.",
+    field: "Heat transfer · Battery safety",
     description: "When one battery cell overheats, it can set off its neighbors like dominoes. The barrier between cells has two opposite jobs: let heat escape on a normal day, and block it when a cell fails. I built a simulation of a battery pack to test a barrier that works like a fuse for heat, conducting while it is cool and insulating once it gets hot. Then I used it to compare six real barrier materials and screen 452 silicone recipes, ending with one formulation worth making and testing.",
     shortDescription: "When one battery cell overheats, it can set off its neighbors like dominoes. I simulated a pack to test a barrier that works like a fuse for heat: it conducts while cells are cool and insulates once one fails. Then I compared six real materials and screened 452 silicone recipes for one worth making.",
     image: { src: "/images/projects/battery-heatmap.jpg", alt: "Heatmap from the simulation: with a conductor heat spreads to all five cells, with the switchable barrier it stays in cell 1" },
@@ -291,6 +317,9 @@ export const projects = [
   {
     id: 3,
     title: "STEM Research Finder",
+    slug: "stem-research-finder",
+    summary: "Matches undergraduates to research faculty by topic and resume, and drafts the first outreach email.",
+    field: "Web platform · Python · React",
     description: "Co-founded a research-discovery platform that matches students to faculty by research interest, and lead its development. Grew it to 3,000+ users and expanded it from Texas A&M into a multi-tenant platform indexing 9,088 STEM faculty across 9 universities, including Rice, UT Austin, MIT and Harvard, each with its own institutional branding. Python data pipelines extract and standardize faculty research profiles, deduplicate records and automate index updates; resume-based matching and personalized outreach drafting connect students with relevant labs.",
     shortDescription: "A search engine for undergrad research. Students search faculty by topic, get matched to labs from their resume, and draft a personal outreach email instead of trawling department pages.",
     image: { src: "/images/projects/research-finder.jpg", alt: "STEM Research Finder homepage with its title and a US map highlighting the states with available universities" },
@@ -311,6 +340,9 @@ export const projects = [
   {
     id: 8,
     title: "CellTwin",
+    slug: "celltwin",
+    summary: "A Python library that fits equivalent-circuit battery models to cycling data and validates them on held-out cycles.",
+    field: "Battery modeling · Python library",
     description: "A Python library that turns battery cycling data into calibrated equivalent-circuit models. CellTwin imports and checks raw cycling data, fits equivalent-circuit models with uncertainty and identifiability warnings, validates them on data not used for fitting, and estimates state of charge with an extended Kalman filter. It can also update capacity and resistance estimates from new measurements. This digital-twin layer is not yet validated: it did not pass a rehearsal against preset pass criteria.",
     shortDescription: "A Python library, published on PyPI, that turns battery cycling data into calibrated equivalent-circuit models. On seven held-out LG 18650HG2 drive cycles at 25 °C, the selected model cut median voltage error to 27.5 mV, from 34.0 mV for the simplest model.",
     image: { src: "/images/projects/celltwin-cover.jpg", alt: "Cover: CellTwin, an open-source Python SDK for lithium-ion battery models calibrated from experimental cycling data, with an engraved cylindrical cell beside its blue wireframe twin" },
@@ -329,6 +361,9 @@ export const projects = [
   {
     id: 1,
     title: "Sustainapath",
+    slug: "sustainapath",
+    summary: "Describe a chemical process in plain English and get a score, a flow diagram and suggested improvements.",
+    field: "Chemical engineering · AI · React",
     description: "Built an AI-driven platform that analyzes chemical and industrial workflows, identifies inefficiencies, and suggests optimized process improvements with sustainability, cost, and time considerations.",
     shortDescription: "Describe a chemical process in plain English. It asks clarifying questions, scores the process, draws a flow diagram and recommends improvements.",
     image: { src: "/images/projects/sustainapath.jpg", alt: "SustainaPath home screen with a process description form" },
@@ -343,6 +378,9 @@ export const projects = [
   {
     id: 2,
     title: "SolarIQ",
+    slug: "solariq",
+    summary: "Estimates solar performance, system size and environmental impact before you invest.",
+    field: "Energy analytics · Python · Streamlit",
     description: "Solar energy analytics platform for tracking, forecasting, and optimizing energy production from solar installations. Built with Python and Streamlit, enabling users to monitor real-time output and identify efficiency opportunities.",
     shortDescription: "See what solar could do for you before you invest, with performance estimates, a system sizing tool and environmental impact.",
     image: { src: "/images/projects/solariq.jpg", alt: "SolarIQ app with solar panel inputs and performance tabs" },
@@ -357,6 +395,8 @@ export const projects = [
   {
     id: 4,
     title: "Substack",
+    summary: "Long-form articles on semiconductor manufacturing, materials and energy storage.",
+    field: "Substack",
     description: "Long-form writing on semiconductors, sustainable energy, and emerging technologies — covering topics like advanced packaging, quantum computing, and digital twins.",
     shortDescription: "30+ long-form articles on semiconductor manufacturing, materials and energy storage, with 400+ monthly readers.",
     image: { src: "/images/projects/substack.jpg", alt: "Recent articles on Aditya's Substack" },
@@ -371,6 +411,9 @@ export const projects = [
   {
     id: 6,
     title: "NFL Big Data Bowl 2027",
+    slug: "nfl-pass-rush",
+    summary: "Movement profiles for 510 draft prospects from tracking data, testing which traits predict NFL pass-rush pressure.",
+    field: "Sports analytics · Statistics · Python",
     description: "An entry to the NFL Big Data Bowl 2027 (University Track), built from Combine and game tracking data for 510 prospects. It shows that NFL playing time follows draft slot far more than per-snap skill at every position, so a draft tool has to be judged on skill per snap. Measured that way, how explosively a defensive lineman re-accelerates out of turns in Combine drills predicts his NFL pressure rate beyond draft slot, role and weight. Every prospect gets a movement card with position-specific percentiles, confidence bands, an evidence tier for each number, and a pass-rush projection where the evidence supports one.",
     shortDescription: "A movement card for all 510 prospects, built from Combine tracking. How fast a pass rusher re-accelerates out of turns predicts his NFL pressure rate, beyond where he was drafted.",
     image: { src: "/images/projects/nfl-pass-rush-cover.jpg", alt: "Cover: Projecting pass-rush pressure, what Combine movement tells us about NFL defensive linemen, NFL Big Data Bowl 2027, 510 prospects" },
@@ -385,6 +428,8 @@ export const projects = [
   {
     id: 7,
     title: "The Far Hash",
+    summary: "College football matchups, the playoff race and the coaching carousel, written for fun.",
+    field: "Substack · Just for fun",
     description: "A college football Substack I write for fun, covering Saturday's biggest matchups, the playoff race, rankings, recruiting and the coaching carousel, with independent analysis and unfiltered opinions.",
     shortDescription: "My college football Substack, written for fun: weekly winners and losers, the playoff race, and where the coaching carousel lands.",
     image: { src: "/images/projects/far-hash.jpg", alt: "The Far Hash wordmark with a football banner" },

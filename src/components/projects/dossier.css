@@ -1,0 +1,88 @@
+/* Project sheet: a fixed bar, then narrative and evidence side by side inside one screen. */
+.dos {
+  width: min(92vw, 1320px); height: min(90vh, 860px); max-width: none; max-height: none;
+  margin: auto; padding: 0; overflow: hidden;
+  border: 1px solid var(--rule-strong); border-radius: var(--radius-lg); background: var(--bg); color: var(--body);
+}
+html.has-dossier { overflow: hidden; }
+.dos::backdrop { background: rgb(20 18 15 / 0.55); }
+.dos[open] { animation: dos-in 220ms var(--ease-out); }
+@keyframes dos-in { from { opacity: 0; transform: translateY(10px); } }
+.dos__inner { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+.dos__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 10px 6px 28px; border-bottom: 1px solid var(--rule); }
+.dos__field { overflow: hidden; font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
+.dos__nav { display: flex; gap: 2px; }
+.dos__nav button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius); color: var(--ink); }
+.dos__nav button:hover { background: var(--surface); }
+
+.dos__body { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); min-height: 0; }
+.dos__text { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; padding: 20px 28px; }
+.dos__title { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 30px); font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
+.dos__role { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.dos__overview { margin-top: 10px; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.dos__facts { margin-top: 14px; }
+.dos__facts > div { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.dos__facts dt { font-size: 12.5px; font-weight: 600; line-height: 1.55; color: var(--ink); }
+.dos__facts dd { font-size: 13px; line-height: 1.5; }
+.dos__links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); }
+
+.dos__evidence { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 10px 16px 14px; border-left: 1px solid var(--rule); background: var(--surface); }
+.dos__tabs { display: flex; flex: none; gap: 4px; overflow-x: auto; margin-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.dos__tabs button { flex: none; padding: 7px 10px; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 13px; font-weight: 500; color: var(--muted); }
+.dos__tabs button:hover { color: var(--ink); }
+.dos__tabs button[aria-selected='true'] { border-bottom-color: var(--accent); color: var(--ink); }
+.dos__panel { flex: 1; min-height: 0; }
+.dos__figure { display: flex; flex-direction: column; height: 100%; margin: 0; }
+.dos__figure figcaption { flex: none; margin-top: 8px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+/* Figures and recordings scale to the space left; the frame hugs the picture. */
+.dos__mat { position: relative; display: block; flex: 1; min-height: 0; }
+.dos__mat img, .dos__mat video { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
+.dos__note { flex: 1; min-height: 0; overflow-y: auto; font-size: 13.5px; line-height: 1.6; }
+.dos__note > * + * { margin-top: 14px; }
+
+.dos-eq { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; font-family: var(--serif); font-size: 17px; color: var(--ink); }
+.dos-eq small { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.dos-eq sub, .dos-eq sup { font-size: 0.72em; line-height: 0; white-space: nowrap; }
+.dos-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.dos-table caption { padding-bottom: 6px; text-align: left; font-size: 12.5px; color: var(--muted); }
+.dos-table th, .dos-table td { padding: 6px 0 6px 12px; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 400; }
+.dos-table th:first-child { padding-left: 0; text-align: left; }
+.dos-table tr:last-child > * { font-weight: 600; color: var(--ink); }
+.dos-steps { display: grid; gap: 10px; padding-left: 1.3em; list-style: decimal; }
+.dos-steps li::marker { color: var(--accent); }
+.dos-steps strong { font-weight: 600; color: var(--ink); }
+
+/* Short laptop screens: tighten before anything has to scroll. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .dos { height: 94vh; }
+  .dos__bar { padding-block: 2px; }
+  .dos__text { padding-block: 14px; }
+  .dos__role { margin-top: 4px; }
+  .dos__overview { margin-top: 6px; font-size: 13.5px; }
+  .dos__facts { margin-top: 8px; }
+  .dos__facts > div { padding: 5px 0; }
+  .dos__facts dd { font-size: 12.5px; line-height: 1.45; }
+  .dos__links { padding-top: 8px; }
+}
+
+/* Small screens: one column that scrolls, using the whole screen. */
+@media (max-width: 900px) {
+  .dos { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .dos__bar { padding-left: 20px; }
+  .dos__nav button { width: 44px; height: 44px; }
+  .dos__body { display: block; overflow-y: auto; }
+  .dos__text { overflow: visible; padding: 20px; }
+  .dos__links { margin-top: 14px; }
+  .dos__evidence { border-left: 0; border-top: 1px solid var(--rule); padding: 10px 20px 24px; }
+  .dos__panel { flex: none; }
+  .dos__figure { height: auto; }
+  .dos__mat { flex: none; aspect-ratio: 4 / 3; }
+  .dos__mat .clip__toggle { top: 0; right: 0; height: 26px; min-width: 52px; font-size: 11.5px; }
+  .dos__tabs button { padding-block: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dos[open] { animation: none; }
+}
+
+.dos__mat .clip { position: absolute; inset: 0; }

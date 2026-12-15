@@ -1,0 +1,49 @@
+/* Shares the experience diagrams' classes (.dg); these only retune them for thumbnail size. */
+.ill.dg { flex: none; width: 104px; height: 78px; overflow: visible; }
+.ill.dg .ln { stroke-width: 1.1; }
+.ill.dg .ink { stroke-width: 1.35; }
+.ill.dg .acc { stroke-width: 1.45; }
+.ill.dg .f-surf { stroke: var(--faint); stroke-width: 1.1; }
+.ill.dg .f-soft.acc { stroke: var(--accent); stroke-width: 1.35; }
+.ill.dg .ink, .ill.dg .acc, .ill.dg .ln { stroke-linecap: round; stroke-linejoin: round; }
+
+/* Hover states cross-fade both ways. Loops stay paused at rest, so leaving never snaps. */
+.ill .hov { opacity: 0; transition: opacity 320ms var(--ease-out); }
+.ill .flow { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.1 8; opacity: 0; transition: opacity 320ms var(--ease-out); animation: ill-flow 0.9s linear infinite paused; }
+.ill .mark { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 420ms var(--ease-out); }
+.ill path.mark { vector-effect: none; }
+.ill .charge { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0.82); transition: transform 1400ms var(--ease-out); }
+.ill .runner { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0.01 200; stroke-dashoffset: 0; opacity: 0; transition: opacity 260ms var(--ease-out); animation: ill-run 2.4s infinite paused; }
+.ill .scan { animation: ill-scan 2.2s ease-in-out infinite alternate paused; }
+.ill .rays { transform-box: fill-box; transform-origin: center; animation: ill-turn 9s linear infinite paused; }
+.ill .seep { stroke-dasharray: 0.1 4; animation-name: ill-seep; animation-duration: 1.2s; animation-direction: alternate; }
+.ill .hot { transition-duration: 600ms; }
+
+.pix__item:is(:hover, :focus-within) .ill .hov,
+.pix__item:is(:hover, :focus-within) .ill .flow { opacity: 1; }
+.pix__item:is(:hover, :focus-within) .ill .hot { opacity: 0.55; }
+.pix__item:is(:hover, :focus-within) .ill :is(.flow, .runner, .scan, .rays) { animation-play-state: running; }
+.pix__item:is(:hover, :focus-within) .ill .mark { transform: none; }
+.pix__item:is(:hover, :focus-within) .ill .charge { transform: scaleY(0.3); }
+.pix__item:is(:hover, :focus-within) .ill .runner { opacity: 1; }
+/* The barrier switches a beat after the cell heats. */
+.pix__item:is(:hover, :focus-within) .ill .shut { transition-delay: 0.45s; }
+.pix__item:is(:hover, :focus-within) .ill--switchable-thermal-barriers .seep { opacity: 1; }
+
+@keyframes ill-flow { to { stroke-dashoffset: -8.1; } }
+@keyframes ill-seep { to { stroke-dashoffset: -2; } }
+/* Slow into each turn, fast out of it. */
+@keyframes ill-run {
+  0% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1); }
+  38% { stroke-dashoffset: -37; animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); }
+  66% { stroke-dashoffset: -66; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+  90%, 100% { stroke-dashoffset: -100; }
+}
+@keyframes ill-scan { to { transform: translateY(46px); } }
+@keyframes ill-turn { to { transform: rotate(360deg); } }
+
+/* No motion: hovering shows the end state at once, and nothing travels. */
+@media (prefers-reduced-motion: reduce) {
+  .ill * { animation: none !important; transition: none !important; }
+  .ill :is(.flow, .runner, .scan) { display: none; }
+}

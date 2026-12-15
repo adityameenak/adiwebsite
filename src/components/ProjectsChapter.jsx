@@ -1,119 +1,121 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { projects } from '../data/content';
 import { useReveal } from '../hooks/useReveal';
-import StatRow from './StatRow';
+import { OutLink } from './projects/links';
+import { projectAnchor } from './projects/anchor';
+import Illustration from './projects/illustrations';
 
-// Walkthroughs load on first open, so their data stays out of the home-page bundle.
-const WALKTHROUGHS = {
-  battery: lazy(() => import('./walkthrough/BatteryWalkthrough')),
-  researchFinder: lazy(() => import('./walkthrough/ResearchFinderWalkthrough')),
+// The project sheet and its figures load only when a project is opened.
+const ProjectDossier = lazy(() => import('./projects/ProjectDossier'));
+
+// Index order. Writing is listed separately and links straight out.
+const ORDER = [
+  'lunar-regolith-battery',
+  'switchable-thermal-barriers',
+  'stem-research-finder',
+  'celltwin',
+  'refraction-ai',
+  'nfl-pass-rush',
+  'sustainapath',
+  'solariq',
+];
+const INDEX = ORDER.map((slug) => projects.find((p) => p.slug === slug));
+const WRITING = projects.filter((p) => p.category === 'writing');
+
+// Essential external links only, with short labels.
+const LINKS = {
+  'lunar-regolith-battery': [['Paper', '/papers/lrb-orbit-phase1-overview.pdf']],
+  'switchable-thermal-barriers': [['Report', '/papers/switchable-barrier-runaway.pdf'], ['Code', 'https://github.com/adityameenak/switchable-barrier-runaway']],
+  'stem-research-finder': [['Site', 'https://stemresearchfinder.tech/']],
+  celltwin: [['Code', 'https://github.com/adityameenak/CellTwin'], ['PyPI', 'https://pypi.org/project/celltwin/']],
+  'refraction-ai': [['Site', 'https://refractionai.tech/']],
+  'nfl-pass-rush': [['Kaggle', 'https://www.kaggle.com/code/adityameenakshi/draft-capital-buys-snaps-movement-buys-pressure']],
+  sustainapath: [['Live app', 'https://sustainapath.vercel.app/']],
+  solariq: [['Live app', 'https://iqsolar.streamlit.app/']],
 };
 
-const PLAY = (
-  <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
-);
-const OUT = (
-  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M7 17L17 7M8 7h9v9" />
+const OpenMark = () => (
+  <svg className="pix__mark" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />
   </svg>
 );
 
-const projectAnchor = (title) => `project-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
-const isExternal = (href) => href.startsWith('http') || href.endsWith('.pdf');
-
 export default function ProjectsChapter({ titleAs: Title = 'h2' }) {
-  const ref = useReveal({ threshold: 0.04 });
+  const ref = useReveal({ threshold: 0 });
   const isPage = Title === 'h1';
-  const leads = projects.filter((p) => p.lead);
-  const rest = projects.filter((p) => !p.lead);
+  const Sub = isPage ? 'h2' : 'h3';
+
+  // The open project lives in the address, so Back closes it and it can be shared.
+  const [params] = useSearchParams();
+  const { state } = useLocation();
+  const navigate = useNavigate();
+  const open = ORDER.includes(params.get('project')) ? params.get('project') : null;
+  // When the sheet closes, hand focus back to the entry it was showing.
+  const last = useRef(null);
+  useEffect(() => {
+    if (!open && last.current) document.querySelector(`[data-project="${last.current}"]`)?.focus({ preventScroll: true });
+    last.current = open;
+  }, [open]);
+
+  const close = () => {
+    if (state?.dossier) navigate(-1);
+    else navigate({ search: '' }, { replace: true });
+  };
+  const step = (by) => {
+    const next = ORDER[(ORDER.indexOf(open) + by + ORDER.length) % ORDER.length];
+    navigate({ search: `?project=${next}` }, { replace: true, state });
+  };
 
   return (
     <section ref={ref} id="projects" className={`section${isPage ? ' section--page' : ''}`}>
       <div className="frame">
         <header className="section-head" data-reveal>
           <Title className="section-title">Projects</Title>
-          <p className="section-desc">Research, tools and writing. The first two come with a walkthrough.</p>
+          <p className="section-desc">Engineering research and scientific software. Select a project to open it.</p>
         </header>
 
-        <div className="features">
-          {leads.map((project, i) => (
-            <div key={project.id} data-reveal style={{ '--i': i + 1 }}>
-              <FeatureProject project={project} />
-            </div>
-          ))}
-        </div>
-
-        <ul className="shelf">
-          {rest.map((project, i) => (
-            <li key={project.id} data-reveal style={{ '--i': i + 1 }}>
-              <ShelfProject project={project} />
+        <ul className="pix" data-reveal>
+          {INDEX.map((project) => (
+            <li key={project.slug} id={projectAnchor(project.title)} className="pix__item">
+              <Illustration slug={project.slug} />
+              <Sub className="pix__title">
+                <Link to={{ search: `?project=${project.slug}` }} state={{ dossier: true }} className="pix__open" data-project={project.slug} aria-haspopup="dialog">
+                  {project.title}
+                </Link>
+                <OpenMark />
+              </Sub>
+              <p className="pix__summary">{project.summary}</p>
+              <div className="pix__foot">
+                <span className="pix__field">{project.field}</span>
+                <span className="pix__links">
+                  {LINKS[project.slug].map(([label, href]) => (
+                    <OutLink key={href} href={href} className="pix__link">{label}<span className="sr-only">: {project.title}</span></OutLink>
+                  ))}
+                </span>
+              </div>
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
 
-function FeatureProject({ project }) {
-  const [open, setOpen] = useState(false);
-  const Player = WALKTHROUGHS[project.walkthrough];
-
-  return (
-    <article id={projectAnchor(project.title)} className="feature" style={{ scrollMarginTop: '88px' }}>
-      <button type="button" className="feature__media" aria-haspopup="dialog" aria-label={`Watch how it works: ${project.title}`} onClick={() => setOpen(true)}>
-        <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
-        <span className="feature__play">{PLAY} Watch how it works</span>
-      </button>
-
-      <div className="feature__body">
-        <p className="meta">{project.type}</p>
-        <h3 className="feature__title">{project.title}</h3>
-        <p className="feature__text">{project.shortDescription}</p>
-        {project.stats && <StatRow stats={project.stats} />}
-        <div className="tags">
-          {project.tags.slice(0, 5).map((tag) => <span key={tag} className="tag">{tag}</span>)}
-        </div>
-        <div className="feature__links">
-          {project.links?.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={link.primary ? 'btn btn--solid btn--sm' : 'btn btn--line btn--sm'}
-              {...(isExternal(link.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              {link.label} {OUT}
-            </a>
-          ))}
+        <div className="pix-writing" data-reveal>
+          <Sub className="pix-writing__head">Writing</Sub>
+          <ul>
+            {WRITING.map((project) => (
+              <li key={project.id} id={projectAnchor(project.title)}>
+                <OutLink href={project.demoUrl} className="pix__link pix__link--writing">{project.title}</OutLink>
+                <span>{project.summary}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      {open && Player && (
+      {open && (
         <Suspense fallback={null}>
-          <Player onClose={() => setOpen(false)} />
+          <ProjectDossier project={projects.find((p) => p.slug === open)} onClose={close} onStep={step} />
         </Suspense>
       )}
-    </article>
-  );
-}
-
-function ShelfProject({ project }) {
-  const href = project.demoUrl || project.githubUrl;
-  const Tag = href ? 'a' : 'article';
-  const linkProps = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {};
-
-  return (
-    <Tag {...linkProps} id={projectAnchor(project.title)} className="shelf__item" style={{ scrollMarginTop: '88px' }}>
-      <span className="shelf__media">
-        <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
-      </span>
-      {project.imageCredit && <p className="shelf__credit">{project.imageCredit}</p>}
-      <p className="meta">{project.type || project.category}{project.status ? ` · ${project.status}` : ''}</p>
-      <h3 className="shelf__title">
-        {project.title}
-        {href && <span className="shelf__arrow" aria-hidden="true">{OUT}</span>}
-      </h3>
-      <p className="shelf__text">{project.shortDescription}</p>
-    </Tag>
+    </section>
   );
 }
