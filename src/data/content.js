@@ -491,7 +491,7 @@ export const education = {
   school: "Texas A&M University",
   degree: "Bachelor of Science",
   major: "Honors Chemical Engineering",
-  gpa: "3.91/4.00",
+  gpa: "3.93/4.00",
   graduationDate: "May 2028",
   location: "College Station, TX"
 };
