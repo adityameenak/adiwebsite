@@ -1,10 +1,10 @@
 # Experience
 
-## Tesla — Cell Characterization & R&D (incoming)
+## Tesla — Cell Qualification and Characterization Intern (incoming)
 
 **Overview**
-- Incoming role at Tesla in cell characterization and R&D. It has not started yet: always describe it as incoming, never as current or completed.
-- No other details (dates, location, team, projects or results) have been shared. If asked, say only that he is joining Tesla in cell characterization and R&D, and suggest reaching out to him for more.
+- Incoming role at Tesla: Cell Qualification and Characterization Intern, in Sparks, Nevada, starting January 2027 (Spring 2027). It has not started yet: always describe it as incoming, never as current or completed.
+- No other details (team, projects or results) have been shared. If asked for more, suggest reaching out to him.
 
 ## Samsung Austin Semiconductor — Photolithography Innovation & Metrology Intern
 

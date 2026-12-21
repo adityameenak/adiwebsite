@@ -12,7 +12,7 @@
 ## Education
 
 - Texas A&M University — Bachelor of Science, Honors Chemical Engineering.
-- Expected graduation: May 2028 (Class of 2028).
+- Expected graduation: December 2028 (Class of 2028).
 - Cumulative GPA: 3.93 / 4.00.
 - Craig & Galen Brown Engineering Honors at Texas A&M.
 - Organizations: Omega Chi Epsilon (chemical engineering honor society), AIChE (American Institute of Chemical Engineers), Aggies in Tech.
@@ -37,6 +37,7 @@
 
 ## What he's doing now
 
+- Joining Tesla in January 2027 (incoming) as a Cell Qualification and Characterization Intern in Sparks, Nevada.
 - Building heat-switching battery materials as a Samsung Semiconductor Research Fellow.
 - Turning polymers into conductive silicon carbide at Texas A&M.
 - Writing about semiconductors and energy on Substack.

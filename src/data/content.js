@@ -15,7 +15,7 @@ export const about = {
     "Here you'll find tools I've built for research discovery, chemical process optimization, and energy analytics, along with my research and writing on semiconductors and energy.",
   ],
   currently: [
-    "Cell Engineering at Tesla, starting January 2027",
+    "Cell Qualification and Characterization at Tesla, starting January 2027",
     "Computational materials science and battery modeling",
     "Independent research, software, and writing",
   ],
@@ -25,10 +25,10 @@ export const experience = [
   {
     id: 4,
     status: "incoming",
-    role: "Cell Characterization & R&D",
+    role: "Cell Qualification and Characterization Intern",
     company: "Tesla",
     org: "Tesla",
-    period: "",
+    period: "Sparks, NV • Incoming Jan 2027",
     icon: "cell",
     logos: ["tesla"],
   },
@@ -320,10 +320,10 @@ export const projects = [
     slug: "stem-research-finder",
     summary: "Matches undergraduates to research faculty by topic and resume, and drafts the first outreach email.",
     field: "Web platform · Python · React",
-    description: "Co-founded a research-discovery platform that matches students to faculty by research interest, and lead its development. Grew it to 3,000+ users and expanded it from Texas A&M into a multi-tenant platform indexing 9,088 STEM faculty across 9 universities, including Rice, UT Austin, MIT and Harvard, each with its own institutional branding. Python data pipelines extract and standardize faculty research profiles, deduplicate records and automate index updates; resume-based matching and personalized outreach drafting connect students with relevant labs.",
+    description: "Co-founded a research-discovery platform that matches students to faculty by research interest, and lead its development. Grew it to 7,000+ weekly users with no paid acquisition, and expanded it from Texas A&M into a multi-tenant platform indexing 9,088 STEM faculty across 9 universities, including Rice, UT Austin, MIT and Harvard, each with its own institutional branding. Python data pipelines scrape and standardize faculty research profiles from 50+ sources, deduplicate records and automate index updates. Refraction AI, our deterministic resume-evidence engine, ranks faculty by demonstrated skills and quotes the exact resume lines behind each match; I extended its skills graph with 100+ research methods, taking faculty coverage from under 50% to 80%+, and added LLM-drafted outreach emails.",
     shortDescription: "A search engine for undergrad research. Students search faculty by topic, get matched to labs from their resume, and draft a personal outreach email instead of trawling department pages.",
     image: { src: "/images/projects/research-finder.jpg", alt: "STEM Research Finder homepage with its title and a US map highlighting the states with available universities" },
-    stats: [["9,088", "faculty indexed"], ["9", "universities"], ["3,000+", "users, no paid marketing"]],
+    stats: [["9,088", "faculty indexed"], ["9", "universities"], ["7,000+", "weekly users, no paid marketing"]],
     lead: true,
     walkthrough: "researchFinder",
     links: [
@@ -492,7 +492,7 @@ export const education = {
   degree: "Bachelor of Science",
   major: "Honors Chemical Engineering",
   gpa: "3.93/4.00",
-  graduationDate: "May 2028",
+  graduationDate: "December 2028",
   location: "College Station, TX"
 };
 
@@ -503,11 +503,15 @@ export const technicalSkills = [
   },
   {
     category: "Characterization",
-    skills: ["SEM", "XRD", "TGA", "Optical Microscopy"],
+    skills: ["SEM", "XRD", "TGA", "Optical Microscopy", "FTIR", "LFA"],
   },
   {
     category: "Programming & Data",
     skills: ["Python", "NumPy", "Pandas", "SciPy", "PyTorch", "TensorFlow", "SQL", "MATLAB", "Git", "Docker", "Linux"],
+  },
+  {
+    category: "Engineering Modeling",
+    skills: ["COMSOL Multiphysics", "Aspen Plus", "LOPA", "Process Hazard Analysis", "Fusion 360"],
   },
 ];
 

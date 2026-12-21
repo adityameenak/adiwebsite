@@ -102,7 +102,7 @@ export const DOSSIERS = {
     facts: [
       ['Problem', 'Finding a lab means trawling department pages, then writing cold emails that show little knowledge of the professor’s work.'],
       ['Method', 'Crawlers build one faculty dataset; student interests steer matching, resume evidence adds within a cap, and the site drafts an editable email.'],
-      ['Results', '9,088 faculty indexed, including Rice, UT Austin, MIT and Harvard. 3,000+ users with no paid marketing.'],
+      ['Results', '9,088 faculty indexed, including Rice, UT Austin, MIT and Harvard. 7,000+ weekly users with no paid marketing.'],
       ['Tools', 'Python, Playwright, FastAPI, SQLAlchemy, React, Vite, Tailwind.'],
     ],
     links: [['Visit the site', 'https://stemresearchfinder.tech/']],
