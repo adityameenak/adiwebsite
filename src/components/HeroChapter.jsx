@@ -1,5 +1,10 @@
 import { personalInfo, about } from '../data/content';
 
+/** A term in the intro, linked to the Wikipedia article that explains it. */
+function WikiLink({ page, children }) {
+  return <a className="ulink" href={`https://en.wikipedia.org/wiki/${page}`} target="_blank" rel="noopener noreferrer">{children}</a>;
+}
+
 export default function HeroChapter() {
   return (
     <section id="home" className="hero">
@@ -9,8 +14,10 @@ export default function HeroChapter() {
             <span>Aditya</span> <span>Meenakshisundaram</span>
           </h1>
           <p className="hero__lede">
-            Hey! I&rsquo;m Adi, a chemical engineering student at Texas A&amp;M. I&rsquo;m interested in computational
-            materials science, scientific machine learning, and battery systems.
+            Hey! I&rsquo;m Adi, a chemical engineering student at Texas A&amp;M. I&rsquo;m interested in{' '}
+            <WikiLink page="Computational_materials_science">computational materials science</WikiLink>,{' '}
+            <WikiLink page="Physics-informed_neural_networks">scientific machine learning</WikiLink>, and{' '}
+            <WikiLink page="Battery_pack">battery systems</WikiLink>.
           </p>
 
           <p className="hero__links">
