@@ -6,11 +6,11 @@
 }
 html.has-dossier { overflow: hidden; }
 .dos::backdrop { background: rgb(20 18 15 / 0.55); }
-.dos[open] { animation: dos-in 220ms var(--ease-out); }
+.dos[open] { animation: dos-in var(--move) var(--ease-out); }
 @keyframes dos-in { from { opacity: 0; transform: translateY(10px); } }
 .dos__inner { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100%; }
 .dos__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 10px 6px 28px; border-bottom: 1px solid var(--rule); }
-.dos__field { overflow: hidden; font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
+.dos__field { overflow: hidden; font-family: var(--mono); font-size: var(--type-meta); color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
 .dos__nav { display: flex; gap: 2px; }
 .dos__nav button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius); color: var(--ink); }
 .dos__nav button:hover { background: var(--surface); }
@@ -29,6 +29,8 @@ html.has-dossier { overflow: hidden; }
 .dos__evidence { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 10px 16px 14px; border-left: 1px solid var(--rule); background: var(--surface); }
 .dos__tabs { display: flex; flex: none; gap: 4px; overflow-x: auto; margin-bottom: 10px; border-bottom: 1px solid var(--rule); }
 .dos__tabs button { flex: none; padding: 7px 10px; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 13px; font-weight: 500; color: var(--muted); }
+/* The tab row clips, so its focus ring sits inside. */
+.dos__tabs button:focus-visible { outline-offset: -2px; }
 .dos__tabs button:hover { color: var(--ink); }
 .dos__tabs button[aria-selected='true'] { border-bottom-color: var(--accent); color: var(--ink); }
 .dos__panel { flex: 1; min-height: 0; }

@@ -13,7 +13,7 @@ export default function AdiMark({ size = 24, className }) {
     <svg className={className} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
       <rect width="64" height="64" rx="14" fill="#1c1a17" />
       <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="var(--adi-mark-ring, transparent)" strokeWidth="2" />
-      <path d={A_PATH} fill="#f5f1e9" />
+      <path d={A_PATH} fill="#faf8f4" />
       <path d={SPARK_PATH} fill="#e3a093" />
     </svg>
   );

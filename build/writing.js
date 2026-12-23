@@ -65,6 +65,20 @@ function rehypeToc() {
   }
 }
 
+const UNIT_SPACE = /(\d) (?=(?:°C|K|mm|m|s|Ah|kW|W|MJ)(?![A-Za-z]))/g
+
+/** Keeps a number and its unit on one line, in text and figure captions. Code and math are left alone. */
+function rehypeUnitSpaces() {
+  const join = (s) => s.replace(UNIT_SPACE, '$1\u00a0')
+  const visit = (node) => {
+    if (node.tagName === 'code' || node.tagName === 'pre') return
+    if (node.type === 'text') node.value = join(node.value)
+    node.attributes?.forEach((a) => { if (a.name === 'caption' && typeof a.value === 'string') a.value = join(a.value) })
+    node.children?.forEach(visit)
+  }
+  return visit
+}
+
 // Math and code are rendered here, at build time, so pages ship neither library.
 const compileMdx = () => mdx({
   remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm, remarkMath],
@@ -72,6 +86,7 @@ const compileMdx = () => mdx({
   rehypePlugins: [
     rehypeSlug,
     rehypeToc,
+    rehypeUnitSpaces,
     [rehypeKatex, { strict: 'error', throwOnError: true }],
     [rehypeShiki, {
       theme: createCssVariablesTheme({ name: 'code-theme', variablePrefix: '--code-' }),

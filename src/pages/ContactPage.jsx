@@ -16,8 +16,8 @@ function ContactSection() {
     <section ref={ref} id="contact" className="section section--page">
       <div className="frame contact-grid">
         <div>
-          <h1 className="section-title" data-reveal style={{ marginBottom: '16px' }}>Get in touch</h1>
-          <p className="hero__lede" data-reveal style={{ '--i': 1, marginBottom: '40px' }}>
+          <h1 className="section-title" data-reveal style={{ marginBottom: '12px' }}>Get in touch</h1>
+          <p className="hero__lede" data-reveal style={{ '--i': 1, marginTop: 0, marginBottom: '32px' }}>
             Reach out for research opportunities, collaborations, or just to connect.
           </p>
 

@@ -6,13 +6,13 @@
 .article-loading { min-height: 100vh; }
 .article-notice p { margin-top: 16px; }
 
-.article__back { font-size: 14px; color: var(--muted); text-decoration: none; }
+.article__back { font-size: 14px; color: var(--muted); }
 .article__back:hover, .article__end a:hover { color: var(--accent); }
-.article__title { margin-top: 28px; font-family: var(--serif); font-size: clamp(30px, 4vw, 42px); font-weight: 400; line-height: 1.12; letter-spacing: -0.02em; }
-.article__desc { margin-top: 14px; font-size: 16.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
-.article__meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
-.article__link { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; color: var(--accent); text-decoration: none; }
-.article__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.article__title { margin-top: 24px; font-family: var(--serif); font-size: clamp(29px, 3.4vw, 38px); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; }
+.article__desc { margin-top: 12px; font-size: 16.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.article__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-top: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+.article__meta time { font-family: var(--mono); font-size: var(--type-meta); }
+.article__link { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; color: var(--accent); }
 
 /* ── Text ── */
 .article__body { padding-top: 28px; font-family: var(--serif); font-size: 19px; line-height: 1.62; color: var(--body); overflow-wrap: break-word; }
@@ -23,7 +23,7 @@
 .article__body h3 { margin-top: 1.6em; font-size: 21px; }
 .article__body :is(h2, h3) + * { margin-top: 0.6em; }
 .article__body strong { font-weight: 600; color: var(--ink); }
-.article__body a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rule-strong); }
+.article__body a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rule-strong); transition: color var(--hover), text-decoration-color var(--hover); }
 .article__body a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .article__body ul { padding-left: 1.2em; list-style: disc; }
 .article__body ol { padding-left: 1.4em; list-style: decimal; }
@@ -33,11 +33,14 @@
 .article__body hr { border-top: 1px solid var(--rule); }
 .article__end { padding-top: 24px; border-top: 1px solid var(--rule); font-family: var(--text); font-size: 14px; }
 .article__body .article__end { margin-top: 56px; }
-.article__body .article__end a { color: var(--muted); text-decoration: none; }
+.article__body .article__end a { color: var(--muted); text-underline-offset: 4px; text-decoration-color: transparent; }
+.article__body .article__end a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* ── Math ── */
 .article .katex { font-size: 1.06em; }
 .article .katex-display { margin-block: 1.3em; padding-block: 4px; overflow: auto hidden; }
+/* Equation numbers are reference marks, so they sit back from the math. */
+.article .katex-display .tag { color: var(--muted); }
 
 /* ── Code ── */
 .article {
@@ -68,19 +71,22 @@
 .fig--figure figcaption::before { content: 'Figure ' counter(figure) '. '; }
 .fig--table figcaption::before { content: 'Table ' counter(table) '. '; }
 /* Plots usually come on white, so they sit on a white mat in both themes. */
-.fig__image { display: block; padding: 10px; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
+.fig__image { display: block; padding: 10px; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; transition: border-color var(--hover); }
+.fig__image:hover { border-color: var(--accent); }
 .fig__image img { display: block; width: 100%; height: auto; }
 
 .table-scroll { overflow-x: auto; }
 .table-scroll table { width: 100%; border-collapse: collapse; font-family: var(--text); font-size: 14.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
 .table-scroll :is(th, td) { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .table-scroll :is(th, td):last-child { padding-right: 0; }
-.table-scroll th { font-weight: 600; color: var(--ink); border-bottom-color: var(--rule-strong); }
+.table-scroll th { font-weight: 600; color: var(--ink); vertical-align: bottom; }
+/* A firmer rule under the head and at the foot, so the table closes before its caption. */
+.table-scroll :is(th, tbody tr:last-child td) { border-bottom-color: var(--rule-strong); }
 
 /* ── Citations, footnotes, references ── */
 .cite { margin-left: 0.2em; font-family: var(--text); font-size: 0.76em; color: var(--muted); white-space: nowrap; }
-.article__body .cite a { color: var(--accent); text-decoration: none; }
-.article__body .cite a:hover { text-decoration: underline; }
+.article__body .cite a { color: var(--accent); text-decoration-color: transparent; }
+.article__body .cite a:hover { text-decoration-color: currentColor; }
 .article__body sup a { padding: 0 2px; font-family: var(--text); font-size: 0.95em; color: var(--accent); text-decoration: none; }
 .article__body .footnotes, .refs { font-family: var(--text); }
 .article__body .footnotes h2, .article__body #references { font-size: 21px; font-family: var(--serif); }
@@ -96,6 +102,7 @@
 .toc-inline summary { width: fit-content; padding: 6px 0; cursor: pointer; font-weight: 500; color: var(--ink); }
 .toc-inline ol, .toc ol { margin: 8px 0 0; padding: 0; list-style: none; }
 .toc-inline a { display: block; padding: 7px 0; color: var(--body); text-decoration: none; }
+.toc-inline a[aria-current] { color: var(--accent); }
 
 @media (min-width: 1000px) {
   .article:not(.has-toc) .fig--wide { width: 960px; max-width: calc(100vw - 2 * var(--gutter)); margin-left: 50%; transform: translateX(-50%); }
@@ -108,8 +115,10 @@
   .toc-inline { display: none; }
   .toc { display: block; position: sticky; top: 96px; grid-column: 1; grid-row: 2; max-height: calc(100vh - 120px); overflow-y: auto; padding-top: 36px; font-size: 13.5px; line-height: 1.45; }
   .toc__title { font-size: 13.5px; font-weight: 500; color: var(--ink); }
-  .toc a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; }
-  .toc a:hover, .toc a[aria-current] { color: var(--accent); }
+  /* As in the header: hover darkens, maroon and its underline mark where you are. */
+  .toc a { display: block; padding: 5px 0; color: var(--muted); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: transparent; transition: color var(--hover), text-decoration-color var(--hover); }
+  .toc a:hover { color: var(--ink); }
+  .toc a[aria-current] { color: var(--accent); text-decoration-color: currentColor; }
 }
 
 @media (max-width: 640px) {

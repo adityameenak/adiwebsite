@@ -44,7 +44,7 @@
     <meta name="twitter:image:alt" content="Aditya Meenakshisundaram's portfolio: Chemical Engineering student at Texas A&amp;M" />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#f5f1e9" />
+    <meta name="theme-color" content="#faf8f4" />
 
     <!-- Apply the saved theme before first paint (light unless the visitor chose dark) -->
     <script>
@@ -53,6 +53,7 @@
         try { t = localStorage.getItem('theme'); } catch (e) {}
         if (t !== 'dark' && t !== 'light') t = 'light';
         document.documentElement.dataset.theme = t;
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').content = '#161412';
       })();
     </script>
   </head>

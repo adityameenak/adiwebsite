@@ -35,7 +35,7 @@ export default function Contents({ items }) {
       </nav>
       <details className="toc-inline">
         <summary>Contents</summary>
-        <nav aria-label="Contents"><Links items={items} /></nav>
+        <nav aria-label="Contents"><Links items={items} current={current} /></nav>
       </details>
     </>
   );

@@ -78,11 +78,8 @@ export default function SparseHeader() {
                 {link.label}
               </a>
             ))}
+            <a href={RESUME_PDF} target="_blank" rel="noopener noreferrer" className="nav-link">Resume</a>
           </nav>
-
-          <a href={RESUME_PDF} target="_blank" rel="noopener noreferrer" className="btn btn--line btn--sm header-resume">
-            Resume
-          </a>
 
           <button
             type="button"
