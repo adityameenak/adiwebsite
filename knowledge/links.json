@@ -22,6 +22,13 @@
       "description": "All projects"
     },
     {
+      "id": "writing",
+      "label": "Read his writing",
+      "route": "/writing",
+      "section": "writing",
+      "description": "Technical writing on this site: research notes and computational experiments. Lists the switchable thermal barrier paper; no articles published yet"
+    },
+    {
       "id": "education",
       "label": "Education",
       "route": "/education",
@@ -85,7 +92,13 @@
       "id": "switchable-barrier-paper",
       "label": "Read the paper (PDF)",
       "href": "/papers/switchable-barrier-runaway.pdf",
-      "description": "The switchable thermal barrier technical report"
+      "description": "The switchable thermal barrier paper (December 2026)"
+    },
+    {
+      "id": "lunar-battery-paper",
+      "label": "Read the paper (PDF)",
+      "href": "/papers/lrb-orbit-phase1-overview.pdf",
+      "description": "The Lunar Regolith Battery NASA ORBIT Phase 1 paper"
     },
     {
       "id": "switchable-barrier-code",
@@ -121,9 +134,9 @@
     },
     {
       "id": "substack",
-      "label": "Read his Substack",
+      "label": "Older articles on Substack",
       "href": "https://adimeenak.substack.com/",
-      "description": "His Substack publication"
+      "description": "Archive of his earlier articles. Use only when asked about those articles or his Substack; otherwise use writing"
     },
     {
       "id": "nfl-big-data-bowl",

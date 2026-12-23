@@ -25,6 +25,7 @@ export default function FooterContact() {
           <div className="site-footer__links">
             <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn {OUT}</a>
             <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">GitHub {OUT}</a>
+            <a href={personalInfo.farHash} target="_blank" rel="noopener noreferrer">The Far Hash (college football) {OUT}</a>
             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume {OUT}</a>
           </div>
         </div>

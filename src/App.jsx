@@ -1,8 +1,9 @@
 import SparseHeader from './components/SparseHeader';
 import HeroChapter from './components/HeroChapter';
-import ExperienceChapter from './components/ExperienceChapter';
-import ProjectsChapter from './components/ProjectsChapter';
-import EducationChapter from './components/EducationChapter';
+import ExperienceSummary from './components/ExperienceSummary';
+import SelectedProjects from './components/SelectedProjects';
+import WritingChapter from './components/writing/WritingChapter';
+import EducationSummary from './components/EducationSummary';
 import PhotographyChapter from './components/PhotographyChapter';
 import FooterContact from './components/FooterContact';
 import IntroOverlay from './components/IntroOverlay';
@@ -14,9 +15,10 @@ export default function App() {
       <SparseHeader />
       <main>
         <HeroChapter />
-        <ExperienceChapter variant="compact" />
-        <ProjectsChapter />
-        <EducationChapter />
+        <ExperienceSummary />
+        <SelectedProjects />
+        <WritingChapter />
+        <EducationSummary />
         <PhotographyChapter />
       </main>
       <FooterContact />

@@ -31,9 +31,13 @@
 
 ## Switchable Thermal Barriers Against Battery Runaway
 
-- A research simulation and technical report; see research.md for details.
+- A simulation study with preliminary lab measurements; see research.md for details.
 - Tech: Python, finite-volume simulation, heat transfer, battery safety.
-- Public paper (PDF on the portfolio) and code on GitHub.
+- Paper: "Temperature-switchable thermal barriers against thermal runaway propagation: a one- and two-dimensional finite-volume study" (December 2026), by Aditya Meenakshisundaram, Ryan Loden and Alexandra Quick. PDF linked from the project and the Writing page (link id: switchable-barrier-paper); code on GitHub.
+
+## Lunar Regolith Battery
+
+- Paper: "Lunar Regolith Battery: A Solid-Oxide Iron–Oxygen Battery Built from Lunar ISRU Products", the NASA ORBIT Challenge Phase 1 overview paper, written with Team MeronTech (December 2026). PDF linked from the project on the portfolio (link id: lunar-battery-paper).
 
 ## Sustainapath
 
@@ -47,10 +51,6 @@
 
 - A solar energy analytics platform for tracking, forecasting and optimizing energy production from solar installations, letting users monitor output and find efficiency opportunities.
 - Tech: Python, Streamlit, analytics. Live at iqsolar.streamlit.app.
-
-## Substack (writing)
-
-- 30+ long-form articles on semiconductors, materials and energy, with 400+ monthly readers. See writing.md.
 
 ## NFL Big Data Bowl 2027
 

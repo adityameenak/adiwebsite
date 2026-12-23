@@ -14,35 +14,32 @@ const COURSEWORK = [
   'Engineering Mathematics',
 ];
 
-export default function EducationChapter({ titleAs: Title = 'h2' }) {
+export default function EducationChapter() {
   const ref = useReveal();
-  const isPage = Title === 'h1';
 
   return (
-    <section ref={ref} id="education" className={`section${isPage ? ' section--page' : ''}`}>
+    <section ref={ref} id="education" className="section--page">
       <div className="frame">
         <header className="section-head" data-reveal>
-          <Title className="section-title">Education</Title>
+          <h1 className="section-title">Education</h1>
           <p className="section-desc">Degree, honors and the tools I work with.</p>
         </header>
 
         <div className="edu">
           <div className="edu__main" data-reveal style={{ '--i': 1 }}>
-            <h3 className="edu__school">{education.school}</h3>
+            <h2 className="edu__school">{education.school}</h2>
             <p className="edu__degree">{education.degree}, {education.major}</p>
             <dl className="facts">
               <div><dt>GPA</dt><dd>{education.gpa}</dd></div>
               <div><dt>Graduating</dt><dd>{education.graduationDate}</dd></div>
               <div><dt>Location</dt><dd>{education.location}</dd></div>
             </dl>
-            <h4 className="label">Coursework</h4>
-            <ul className="tags">
-              {COURSEWORK.map((c) => <li key={c} className="tag">{c}</li>)}
-            </ul>
+            <h3 className="label">Coursework</h3>
+            <p className="edu__courses">{COURSEWORK.join(' · ')}</p>
           </div>
 
           <div id="awards" className="edu__side" data-reveal style={{ '--i': 2, scrollMarginTop: '88px' }}>
-            <h3 className="label">Honors &amp; awards</h3>
+            <h2 className="label">Honors &amp; awards</h2>
             <ul className="ledger">
               {awards.map((award) => (
                 <li key={award.id}>
@@ -55,7 +52,7 @@ export default function EducationChapter({ titleAs: Title = 'h2' }) {
         </div>
 
         <div className="skills" data-reveal style={{ '--i': 3 }}>
-          <h3 className="label">Toolkit</h3>
+          <h2 className="label">Toolkit</h2>
           <dl>
             {technicalSkills.map((group) => (
               <div key={group.category}>

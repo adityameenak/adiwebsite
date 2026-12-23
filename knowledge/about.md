@@ -40,7 +40,7 @@
 - Joining Tesla in January 2027 (incoming) as a Cell Qualification and Characterization Intern in Sparks, Nevada.
 - Building heat-switching battery materials as a Samsung Semiconductor Research Fellow.
 - Turning polymers into conductive silicon carbide at Texas A&M.
-- Writing about semiconductors and energy on Substack.
+- Independent computational research, with reports linked from the Projects page of this site.
 
 ## Career goals
 

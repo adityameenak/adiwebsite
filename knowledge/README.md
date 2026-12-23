@@ -13,7 +13,7 @@ to change what it says — no UI code needs to change. Redeploy (or restart
 | `research.md` | Research projects and fellowships |
 | `projects.md` | Built projects (software, reports) |
 | `skills.md` | Technical skills, grouped |
-| `writing.md` | Substack and articles |
+| `writing.md` | Published writing. Add a line here when you publish an article you want adi.ai to mention |
 | `contact.md` | Public contact links and the resume |
 | `links.json` | Every link / section the assistant may point visitors to |
 

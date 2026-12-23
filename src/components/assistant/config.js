@@ -1,4 +1,5 @@
 import catalog from '../../../knowledge/links.json';
+import { publishedWriting } from '../../data/writing';
 
 export const API_URL = '/api/chat';
 export const STORAGE_KEY = 'adi-ai:conversation:v1';
@@ -23,7 +24,10 @@ export const SUGGESTIONS = [
 export const ACTIONS = new Map(catalog.actions.map((a) => [a.id, a]));
 
 // Pages that exist in the router (src/main.jsx).
-const SITE_ROUTES = ['/', '/experience', '/projects', '/education', '/contact'];
+const SITE_ROUTES = [
+  '/', '/experience', '/projects', '/writing', '/education', '/contact',
+  ...publishedWriting.filter((e) => e.load).map((e) => `/writing/${e.slug}`),
+];
 
 // Every URL the assistant is allowed to render as a link.
 export const ALLOWED_HREFS = new Set([

@@ -9,7 +9,6 @@ import Illustration from './projects/illustrations';
 // The project sheet and its figures load only when a project is opened.
 const ProjectDossier = lazy(() => import('./projects/ProjectDossier'));
 
-// Index order. Writing is listed separately and links straight out.
 const ORDER = [
   'lunar-regolith-battery',
   'switchable-thermal-barriers',
@@ -21,12 +20,11 @@ const ORDER = [
   'solariq',
 ];
 const INDEX = ORDER.map((slug) => projects.find((p) => p.slug === slug));
-const WRITING = projects.filter((p) => p.category === 'writing');
 
 // Essential external links only, with short labels.
 const LINKS = {
   'lunar-regolith-battery': [['Paper', '/papers/lrb-orbit-phase1-overview.pdf']],
-  'switchable-thermal-barriers': [['Report', '/papers/switchable-barrier-runaway.pdf'], ['Code', 'https://github.com/adityameenak/switchable-barrier-runaway']],
+  'switchable-thermal-barriers': [['Paper', '/papers/switchable-barrier-runaway.pdf'], ['Code', 'https://github.com/adityameenak/switchable-barrier-runaway']],
   'stem-research-finder': [['Site', 'https://stemresearchfinder.tech/']],
   celltwin: [['Code', 'https://github.com/adityameenak/CellTwin'], ['PyPI', 'https://pypi.org/project/celltwin/']],
   'refraction-ai': [['Site', 'https://refractionai.tech/']],
@@ -41,10 +39,11 @@ const OpenMark = () => (
   </svg>
 );
 
-export default function ProjectsChapter({ titleAs: Title = 'h2' }) {
-  const ref = useReveal({ threshold: 0 });
-  const isPage = Title === 'h1';
-  const Sub = isPage ? 'h2' : 'h3';
+const SELECTED = ['switchable-thermal-barriers', 'celltwin', 'lunar-regolith-battery', 'stem-research-finder'];
+
+/** The project index. `selected` limits it to the home-page picks; the sheet still steps through all of them. */
+export function ProjectIndex({ selected = false, titleAs: Title = 'h2' }) {
+  const items = selected ? SELECTED.map((slug) => INDEX.find((p) => p.slug === slug)) : INDEX;
 
   // The open project lives in the address, so Back closes it and it can be shared.
   const [params] = useSearchParams();
@@ -68,54 +67,50 @@ export default function ProjectsChapter({ titleAs: Title = 'h2' }) {
   };
 
   return (
-    <section ref={ref} id="projects" className={`section${isPage ? ' section--page' : ''}`}>
-      <div className="frame">
-        <header className="section-head" data-reveal>
-          <Title className="section-title">Projects</Title>
-          <p className="section-desc">Engineering research and scientific software. Select a project to open it.</p>
-        </header>
-
-        <ul className="pix" data-reveal>
-          {INDEX.map((project) => (
-            <li key={project.slug} id={projectAnchor(project.title)} className="pix__item">
-              <Illustration slug={project.slug} />
-              <Sub className="pix__title">
-                <Link to={{ search: `?project=${project.slug}` }} state={{ dossier: true }} className="pix__open" data-project={project.slug} aria-haspopup="dialog">
-                  {project.title}
-                </Link>
-                <OpenMark />
-              </Sub>
-              <p className="pix__summary">{project.summary}</p>
-              <div className="pix__foot">
-                <span className="pix__field">{project.field}</span>
-                <span className="pix__links">
-                  {LINKS[project.slug].map(([label, href]) => (
-                    <OutLink key={href} href={href} className="pix__link">{label}<span className="sr-only">: {project.title}</span></OutLink>
-                  ))}
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <div className="pix-writing" data-reveal>
-          <Sub className="pix-writing__head">Writing</Sub>
-          <ul>
-            {WRITING.map((project) => (
-              <li key={project.id} id={projectAnchor(project.title)}>
-                <OutLink href={project.demoUrl} className="pix__link pix__link--writing">{project.title}</OutLink>
-                <span>{project.summary}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+    <>
+      <ul className="pix">
+      {items.map((project) => (
+        <li key={project.slug} id={projectAnchor(project.title)} className="pix__item">
+          <Illustration slug={project.slug} />
+          <Title className="pix__title">
+            <Link to={{ search: `?project=${project.slug}` }} state={{ dossier: true }} className="pix__open" data-project={project.slug} aria-haspopup="dialog">
+              {project.title}
+            </Link>
+            <OpenMark />
+          </Title>
+          <p className="pix__summary">{project.summary}</p>
+          <div className="pix__foot">
+            {!selected && <span className="pix__field">{project.field}</span>}
+            <span className="pix__links">
+              {LINKS[project.slug].map(([label, href]) => (
+                <OutLink key={href} href={href} className="pix__link">{label}<span className="sr-only">: {project.title}</span></OutLink>
+              ))}
+            </span>
+          </div>
+        </li>
+      ))}
+      </ul>
 
       {open && (
         <Suspense fallback={null}>
           <ProjectDossier project={projects.find((p) => p.slug === open)} onClose={close} onStep={step} />
         </Suspense>
       )}
+    </>
+  );
+}
+
+export default function ProjectsChapter() {
+  const ref = useReveal({ threshold: 0 });
+  return (
+    <section ref={ref} id="projects" className="section--page">
+      <div className="frame">
+        <header className="section-head" data-reveal>
+          <h1 className="section-title">Projects</h1>
+          <p className="section-desc">Engineering research and scientific software. Select a project to open it.</p>
+        </header>
+        <div data-reveal style={{ '--i': 1 }}><ProjectIndex /></div>
+      </div>
     </section>
   );
 }

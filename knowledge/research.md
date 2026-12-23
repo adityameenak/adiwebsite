@@ -12,9 +12,9 @@
 - The switchable-barrier simulation (below) is part of this fellowship: he built a verified 1D finite-volume model of a 5-cell battery stack and swept 361 barrier designs to find the hot-state conductance threshold (~32 W/m²·K) for suppressing propagation, compared six real barrier materials, and screened 452 filled-silicone formulations to recommend one to make and test.
 - Plain-English summary: when one battery cell overheats it can set off its neighbors. He is developing a coating that passes heat normally but turns into an insulator when things get dangerously hot, acting like a fuse for heat.
 
-## Switchable thermal barriers — simulation study (technical report)
+## Switchable thermal barriers — simulation study and first lab measurements (paper)
 
-Public: technical report (PDF on his portfolio), plain-English explainer, and open-source code on GitHub (adityameenak/switchable-barrier-runaway), with automated tests. Report dated November 2026; not peer reviewed. Cell and kinetic parameters are illustrative order-of-magnitude placeholders, so conclusions are qualitative, not predictions for a real cell. The barrier properties in the material comparison come from datasheets and the literature, with every assumed value flagged. The November 2026 version extends the original October report with a 2D model, a real-material comparison and a formulation study.
+Public: paper (PDF on his portfolio) by Aditya Meenakshisundaram, Ryan Loden and Alexandra Quick, plain-English explainer, and open-source code on GitHub (adityameenak/switchable-barrier-runaway), with automated tests. Current version December 2026; not peer reviewed. The experimental work was supported by the Texas A&M Engineering Experiment Station (TEES) and Samsung Austin Semiconductor. Except in the cold-plate study, cell and kinetic parameters are illustrative order-of-magnitude placeholders, so conclusions are qualitative, not predictions for a real cell. The barrier properties in the material comparison come from datasheets and the literature, with every assumed value flagged. The December version adds a cold-plate study of a published cell and measurements on porous foams. It replaces the November 2026 report.
 
 **The question.** A barrier between battery cells has two conflicting jobs: spread heat to the cooling system in normal use, but block a failing cell's heat during runaway. A temperature-switchable barrier (conducts when cool, insulates when hot) could do both. The project asks when a switch actually delivers both benefits, and what it must achieve (hot-state conductivity, thickness, switch temperature).
 
@@ -70,9 +70,21 @@ Public: technical report (PDF on his portfolio), plain-English explainer, and op
 - Recommended formulation: silicone + 40 vol% Expancel 051 DU 40 microspheres + 20 vol% Al(OH)₃, no conductive filler (electrically insulating). Contains runaway at 2.9 mm with a 42.1 °C normal-use peak; 2.25–3.5 mm and 41.2–43.0 °C across all sensitivity cases. It's the strongest option made from commercial ingredients, second only to the lab graphene switch, and runs 37 K cooler than aerogel and 6 K cooler than mica at under half mica's thickness.
 - The key experiment it points to: the constrained expansion ratio, and whether a nanowire network survives expansion.
 
-**Limitations and next steps (his own).** The main results are 1D with illustrative cell parameters, so the ends are the only heat sink. Kinetics are lumped; venting and flames aren't modelled; several material properties are assumed or extrapolated; the formulation model is a mean-field estimate, so the pick is something to make and measure, not a validated product. Next steps he identifies: measure k(T) up to runaway temperatures (especially for the switch), fit multi-step chemistry to calorimetry, extend to 2D/3D with lateral cooling, and compare against a commercial finite-element model.
+**Cold plate (2D, published 25 Ah prismatic cell).** This changes the overall conclusion; mention it whenever asked whether switchable barriers are best.
+- With a cold plate under every cell, the thinnest containing barrier is 2.2–2.8 times thinner than with end cooling only, and all materials run at 36.3–38.7 °C in normal use.
+- The advantage of switching largely disappears. Silica aerogel needs the thinnest layer (1.42 mm), then the selected silicone formulation (1.88 mm), then the graphene switch and ceramic fibre (2.58 mm).
+- Switchable barriers help mainly where heat has to pass through the barriers in normal use, such as end-cooled stacks or poor contact with the cold plate.
+- Conductivity at runaway temperatures should guide the choice in either case.
+- The plate coefficient and in-plane conductivity are assumed, and the reaction-rate limit was calibrated to a published module test.
 
-**Plain-English summary.** He simulated a battery pack to test a barrier that lets heat escape while cells are cool but blocks it once a cell fails. It kept cells as cool as a normal heat-spreading barrier day to day, yet stopped the chain reaction — and showed the one number a real material would need to hit. He then checked six real materials against that target and designed a silicone recipe, made from off-the-shelf ingredients, that should hit it.
+**Preliminary lab measurements: porous TiO₂ nanowire–CaCO₃ foams.** Carried out at Texas A&M with Ryan Loden, Alexandra Quick and Sreeram Vaddiraju.
+- Conductivity of 0.19–0.37 W/m·K after 1 h at 900 °C (Hot Disk, measured at room temperature).
+- Conductivity rises on heating, so the foams are heat-resistant static insulators, not switches. In the end-cooled model they need 6.2–7.5 mm.
+- CaCO₃ was not shown to be evenly distributed, and pellets cracked. Next: k(T) at high temperature, a CaCO₃-free control, replicates, TGA and XRD.
+
+**Limitations and next steps.** Most results are 1D with illustrative cell parameters, so the ends are the only heat sink. Kinetics are lumped; venting and flames aren't modelled; several material properties are assumed or extrapolated; the formulation model is a mean-field estimate, so the pick is something to make and measure, not a validated product. Next steps he identifies: measure k(T) up to runaway temperatures (especially for the switch), fit multi-step chemistry to calorimetry, and validate the 2D results against propagation tests on a module with a cold plate.
+
+**Plain-English summary.** He simulated a battery pack to test a barrier that lets heat escape while cells are cool but blocks it once a cell fails. It kept cells as cool as a normal heat-spreading barrier day to day, yet stopped the chain reaction — and showed the one number a real material would need to hit. He then checked six real materials against that target and designed a silicone recipe, made from off-the-shelf ingredients, that should hit it. Adding a cold plate under every cell showed that the switch matters much less when each cell is cooled directly: a thin ordinary insulator is then enough.
 
 ## Silicon carbide from polymer precursors (Texas A&M)
 

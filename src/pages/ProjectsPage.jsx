@@ -7,7 +7,7 @@ export default function ProjectsPage() {
     <div className="site">
       <SparseHeader />
       <main>
-        <ProjectsChapter titleAs="h1" />
+        <ProjectsChapter />
       </main>
       <FooterContact />
     </div>

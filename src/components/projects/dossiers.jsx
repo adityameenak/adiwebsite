@@ -1,25 +1,11 @@
 // Content of each project sheet, keyed by project slug.
 // facts: short labelled rows on the left. views: the evidence tabs on the right.
 
+import { Eq, Table } from './dossierParts';
+
 const LRB = '/images/projects/lrb';
 const BARRIER = '/images/projects/barrier';
 const CELL = '/images/projects/celltwin';
-
-const Eq = ({ children, label }) => (
-  <p className="dos-eq"><span>{children}</span>{label && <small>{label}</small>}</p>
-);
-
-const Table = ({ caption, head, rows }) => (
-  <table className="dos-table">
-    <caption>{caption}</caption>
-    <thead><tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-    <tbody>
-      {rows.map(([first, ...rest]) => (
-        <tr key={first}><th scope="row">{first}</th>{rest.map((c, i) => <td key={i}>{c}</td>)}</tr>
-      ))}
-    </tbody>
-  </table>
-);
 
 const image = (src, alt) => ({ src, alt });
 
@@ -67,21 +53,23 @@ export const DOSSIERS = {
   },
 
   'switchable-thermal-barriers': {
-    role: 'Independent study: model, solver, tests and technical report.',
+    role: 'First author, with Ryan Loden and Alexandra Quick. Model, solver, tests and paper.',
     overview: 'A barrier between battery cells that works like a fuse for heat, conducting while cool and insulating once a cell overheats.',
     facts: [
       ['Problem', 'One failing cell can set off its neighbors. The barrier has to pass heat on a normal day and block it during a failure.'],
-      ['Method', '1D finite-volume conduction with Arrhenius self-heating, operator splitting and adaptive time stepping; 18 verification tests.'],
+      ['Method', '1D and 2D finite-volume conduction with Arrhenius self-heating, operator splitting and adaptive time stepping; 18 verification tests.'],
       ['Results', 'The switch loses 1 cell of 5 and peaks at 38.0 °C in normal use. 361 designs mapped; 6 materials compared and 452 silicone recipes screened.'],
-      ['Limits', 'Illustrative parameters, so results are qualitative. The chosen formulation has not been made or tested.'],
+      ['Cold plate', 'With a cold plate under every cell, all materials run at 36.3–38.7 °C and the switch loses most of its advantage. Aerogel then needs the thinnest layer, 1.4 mm.'],
+      ['Lab work', 'Porous TiO₂–CaCO₃ foams kept a conductivity of 0.19–0.37 W/m·K after 1 h at 900 °C. They act as static insulators and do not switch.'],
+      ['Limits', 'The cell models are simplified and the cooling values assumed, so results are qualitative. The chosen formulation has not been made or tested.'],
       ['Tools', 'Python, finite-volume simulation.'],
     ],
-    links: [['Technical report (PDF)', '/papers/switchable-barrier-runaway.pdf'], ['Code and tests', 'https://github.com/adityameenak/switchable-barrier-runaway']],
+    links: [['Paper (PDF)', '/papers/switchable-barrier-runaway.pdf'], ['Code and tests', 'https://github.com/adityameenak/switchable-barrier-runaway']],
     views: [
       { label: 'Heat map', image: image(`${BARRIER}/spacetime-heatmap.png`, 'Temperature through the stack over time for a static conductor and a switchable barrier'), caption: 'With a conductor a reaction front crosses the stack; with the switch the first barrier holds it in cell 1.' },
       { label: 'Cells', image: image(`${BARRIER}/cell-temperatures.png`, 'Temperature of each cell over time for every barrier design'), caption: 'Cell temperatures for each barrier design.' },
       { label: 'Design map', image: image(`${BARRIER}/design-map.png`, 'Design map of barrier thickness against hot-state conductivity'), caption: 'The containment boundary is a hot-state conductance of about 32 W m⁻² K⁻¹.' },
-      { label: 'Trade-off', image: image(`${BARRIER}/tradeoff.png`, 'Normal-use peak temperature and cells lost for each barrier'), caption: 'Only the switch has both the conductor’s temperature and the insulator’s containment.' },
+      { label: 'Trade-off', image: image(`${BARRIER}/tradeoff.png`, 'Normal-use peak temperature and cells lost for each barrier'), caption: 'Cooled only at its ends, the stack gets both the conductor’s temperature and the insulator’s containment only from the switch.' },
       {
         label: 'Model',
         node: (

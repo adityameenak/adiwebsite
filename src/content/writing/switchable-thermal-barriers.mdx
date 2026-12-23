@@ -1,0 +1,210 @@
+---
+title: What does a battery barrier have to do when a cell fails?
+date: 2026-12-23
+category: Battery modeling
+description: It has to let heat out every day and hold it back once. I simulated 361 barrier designs to find which property decides whether one failed cell takes the others with it.
+draft: true
+repository: https://github.com/adityameenak/switchable-barrier-runaway
+report: /papers/switchable-barrier-runaway.pdf
+references:
+  - id: feng2018
+    text: "X. Feng, M. Ouyang, X. Liu, L. Lu, Y. Xia and X. He. Thermal runaway mechanism of lithium ion battery for electric vehicles: A review. Energy Storage Materials 10, 246–267 (2018)."
+    url: https://doi.org/10.1016/j.ensm.2017.05.013
+  - id: lopez2015
+    text: C. F. Lopez, J. A. Jeevarajan and P. P. Mukherjee. Experimental analysis of thermal runaway and propagation in lithium-ion battery modules. Journal of The Electrochemical Society 162, A1905–A1915 (2015).
+    url: https://doi.org/10.1149/2.0921509jes
+  - id: wang2024
+    text: J. Wang, X. Feng, Y. Yu et al. Rapid temperature-responsive thermal regulator for safety management of battery modules. Nature Energy 9, 939–946 (2024).
+    url: https://doi.org/10.1038/s41560-024-01535-5
+  - id: feng2015
+    text: X. Feng, J. Sun, M. Ouyang et al. Characterization of penetration induced thermal runaway propagation process within a large format lithium ion battery module. Journal of Power Sources 275, 261–273 (2015).
+  - id: feng2014
+    text: X. Feng, J. Sun, M. Ouyang et al. Characterization of large format lithium ion battery exposed to extremely high temperature. Journal of Power Sources 272, 457–467 (2014).
+    url: https://doi.org/10.1016/j.jpowsour.2014.08.094
+  - id: patankar1980
+    text: S. V. Patankar. Numerical Heat Transfer and Fluid Flow. Hemisphere Publishing (1980).
+---
+
+import DesignMap from './switchable-thermal-barriers/DesignMap'
+
+When a lithium-ion cell overheats past a certain point, its own chemistry takes over. The reactions release heat, the heat speeds up the reactions, and the cell can climb several hundred degrees.<Cite id="feng2018" /> In a pack the cell has neighbors, and its heat can push them past the same point.<Cite id="lopez2015" /> Losing one cell is bad. Losing the pack one cell at a time is what designers are trying to prevent.
+
+The usual defense is a thin barrier between cells, and it has two jobs. On an ordinary day it should let heat through, so the cells stay cool. On the worst day it should block heat, so the failure stays where it started. A material with one fixed conductivity has to compromise between them.
+
+Some materials don't have a fixed conductivity. They conduct when cool and insulate when hot, and one has already been demonstrated in battery modules.<Cite id="wang2024" /> I built a small simulation to ask what a barrier like that has to achieve: **which of its properties decides whether the failure spreads?**
+
+## A five-cell stack
+
+The model is as simple as I could make it while keeping the conflict. Five cells, each 10 mm thick, stand in a row with a 2 mm barrier in every gap. Heat moves along the row and leaves through the two cooled ends. I ran each design through two scenarios:
+
+- **Normal use.** Every cell gives off a little heat, and I record the hottest temperature once the stack settles.
+- **Failure.** Cell 1 starts at 300 °C and everything else at 25 °C. I count how many cells end up burning.
+
+Each point in the stack stores heat, conducts it, and may generate it:
+
+$$
+\rho c_p \frac{\partial T}{\partial t} = \frac{\partial}{\partial x}\left( k(T)\,\frac{\partial T}{\partial x} \right) + q_\text{rxn} + q_\text{gen} \tag{1}
+$$
+
+The reaction heat $q_\text{rxn}$ follows a single progress variable $\alpha$, which runs from 0 in a fresh cell to 1 in a burned one:
+
+$$
+\frac{d\alpha}{dt} = k_\text{eff}(T)\,(1-\alpha), \qquad k_\text{eff} = \frac{k_\text{arr}\,k_\text{max}}{k_\text{arr}+k_\text{max}}, \qquad k_\text{arr} = A\,e^{-E_a/RT} \tag{2}
+$$
+
+A cell that burns completely would heat itself by 600 °C. I count it as lost once its average $\alpha$ passes 0.9.
+
+## Two barriers that each do half the job
+
+Start with the fixed barriers. A good conductor, at 5 W/m·K, keeps the stack at 38.0 °C in normal use, almost the same as having no barrier at all. When cell 1 fails, it hands the heat straight on. Cell 2 is lost after 16 seconds, and all five are gone in about a minute.
+
+An insulator as poor at conducting as aerogel, at 0.03 W/m·K, does the reverse. The failure never leaves cell 1. But the same barrier traps everyday heat, and the stack now runs at 64.5 °C, more than 26 °C hotter. Heat ages cells, so the pack would pay for that protection every day it was used.
+
+## A barrier that changes its mind
+
+The switchable barrier conducts as well as the conductor when cool ($k_\text{on}$ = 5 W/m·K) and drops a hundredfold when hot ($k_\text{off}$ = 0.05 W/m·K), switching around $T_\text{sw}$ = 120 °C:
+
+$$
+\ln k(T) = \ln k_\text{off} + \frac{\ln(k_\text{on}/k_\text{off})}{1 + e^{(T-T_\text{sw})/w}} \tag{3}
+$$
+
+The blend is in $\ln k$ for a reason. With a hundredfold drop, blending $k$ itself would leave the barrier conducting several times too well until about 20 °C past its switch point.
+
+It does both jobs:
+
+<Figure kind="Table" caption="Outcomes for 2 mm barriers. The peak is the hottest cell in steady normal use.">
+
+| Barrier | Normal-use peak (°C) | Cells lost | Cell 2 lost at (s) |
+| --- | ---: | ---: | ---: |
+| None | 37.8 | 5 of 5 | 14.1 |
+| Conductor | 38.0 | 5 of 5 | 15.9 |
+| Insulator | 64.5 | 1 of 5 | – |
+| Switchable | 38.0 | 1 of 5 | – |
+
+</Figure>
+
+<Figure
+  wide
+  src="/images/projects/barrier/spacetime-heatmap.png"
+  width={1558}
+  height={717}
+  alt="Two heat maps of temperature through the stack over time. With a conductor a hot front crosses all five cells; with the switchable barrier the heat stays in cell 1."
+  caption="Temperature through the stack over time. With a conducting barrier the reaction front crosses every cell; with the switch, the first barrier holds it in cell 1."
+/>
+
+Nothing tells the barrier when to act. Each point in it switches on its own temperature:
+
+```python title="runaway/materials.py (excerpt)"
+def switch_fraction(T_K: np.ndarray, barrier: BarrierParams) -> np.ndarray:
+    """Equilibrium conducting fraction s(T) of a switch: 1 cold, 0 hot."""
+    z = (T_K - (barrier.T_sw_C + KELVIN)) / barrier.sw_width
+    # Clip the exponent so exp() never overflows far from the switch.
+    return 1.0 / (1.0 + np.exp(np.clip(z, -60.0, 60.0)))
+```
+
+So the face touching the burning cell turns insulating and holds back a difference of roughly 700 °C, while the far face stays cool and keeps conducting. The barriers further down the row never switch. They help cell 2 pass whatever leaks through to cells 3, 4 and 5.
+
+There is a cost. Because only part of the barrier's thickness is insulating, the hottest spot in cell 2 reaches 153 °C, against 124 °C behind the plain insulator. Cell 2 survives with about 3% of its reaction used up. The switch contains the failure, but with less room to spare.
+
+## The number that decides it
+
+A barrier has a thickness $L$ and a hot-state conductivity $k_\text{off}$, and a designer could change either. Before running anything, it helps to ask where the failed cell's heat can go. It can leave through the cooled end of the stack, at a rate set by the cooling coefficient $h$ (100 W/m²·K here). Or it can leak through the barrier into cell 2, at a rate set by the hot conductance $k_\text{off}/L$. If the failure is contained when the first route wins, only the ratio should matter:
+
+$$
+\frac{k_\text{off}/L}{h} \tag{4}
+$$
+
+Neither $k_\text{off}$ nor $L$ would matter by itself. On a map of one against the other, the border between safe and unsafe designs should then follow a line of constant $k_\text{off}/L$. I ran 361 designs to see.
+
+<Figure caption="The design map. Move the sliders, or point at a dot, to read one simulated design. The dashed line is a hot-state conductance of 32 W m⁻² K⁻¹.">
+  <DesignMap />
+</Figure>
+
+The border does follow that line, at
+
+$$
+\frac{k_\text{off}}{L} \approx 32\ \text{W}\,\text{m}^{-2}\,\text{K}^{-1} \approx \frac{h}{3} \tag{5}
+$$
+
+A barrier twice as thick can conduct twice as well when hot and still work. The 2 mm switch above sits at 25, about 20% inside the border, which is a modest margin.
+
+The map shows something else: there is no middle ground. Every one of the 361 runs lost either one cell or all five. Once cell 2 ignites, cell 3 faces a trigger at least as severe as the one cell 2 just failed to survive, and so on down the row. **The first barrier has to stop it, because none of the later ones will.**
+
+## When should it switch?
+
+The switch temperature turned out to be forgiving. Anything from about 38 °C to 175 °C worked. Below that window, normal use is warm enough to trip the switch, and the stack starts to run hot like the insulated one. Above it, the barrier reacts too late: the face of cell 2 is already heating itself by the time the insulation arrives.
+
+That is useful for anyone choosing a material. The exact switch point matters far less than how well the barrier insulates afterward.
+
+## The bug that looked like physics
+
+The first version of the model gave me a spreading time that depended on my mesh. With 10 volumes per cell, cell 2 was lost after 14.3 seconds; with 80, after 8.8. The number was not settling toward anything.
+
+The cause was the chemistry. Reaction rates like $k_\text{arr}$ describe how runaway begins, between about 150 and 250 °C. Extended to a cell burning near 900 °C, they predict a reaction so fast that the burning front is around 0.1 micrometers thin. No practical mesh can resolve that, so the grid was setting the speed of the fire.
+
+Real reactions at those temperatures are limited by other things, such as how fast material can move. The $k_\text{max}$ in equation (2) stands in for that limit. At 1 s⁻¹ it leaves the onset alone, widens the front to about 0.6 mm, and the answer converges.[^mesh] A single run would have looked perfectly reasonable. Only refining the mesh exposed the problem.
+
+[^mesh]: The final model uses 40 volumes per cell and 12 per barrier, and is within 2% of a mesh four times finer. Conductance between volumes treats the two half-volumes as resistances in series, which is exact for steady conduction across a cell–barrier interface.<Cite id="patankar1980" />
+
+## What real materials do with this
+
+I then swapped the idealized barriers for six real ones, using datasheet and published values, and looked for the thinnest layer of each that contained the failure.
+
+<Figure kind="Table" caption="Six real materials. “Never” means the failure reached at least one neighbor at every thickness up to 10 mm.">
+
+| Material | Thinnest that contains (mm) | Normal-use peak there (°C) |
+| --- | ---: | ---: |
+| Graphene thermal switch | 3.5 | 38.9 |
+| Silica aerogel | 2.25 | 79.4 |
+| Ceramic fiber | 4.25 | 66.1 |
+| Mica paper | 6.25 | 48.7 |
+| Paraffin–graphite composite | never | – |
+| Silicone gap pad | never | – |
+
+</Figure>
+
+None of them worked at 2 mm, including the aerogel, even though at room temperature it insulates better than my idealized insulator. Its conductivity triples between 200 and 600 °C, which is where the hot face of the barrier sits. Its effective hot conductance at 2 mm comes to about 40 W/m²·K, on the wrong side of the border. The conductivity that counts is the one at failure temperatures, and datasheets often report it only in part.
+
+The paraffin composite fails for a different reason. It absorbs heat as it melts, which slows the spread, but a 4 mm layer can absorb about 1 MJ/m² and each burning cell releases about 15.
+
+The graphene switch<Cite id="wang2024" /> avoids the trade. At 3.5 mm its hot conductance is about 29 W/m²·K, just inside the border I found with the idealized barrier, and the stack stays within 1 °C of the good conductor. That result is provisional, because I modeled the material from its published headline numbers and assumed the rest.
+
+## Then I added a cold plate
+
+Everything so far has one weakness: the stack is cooled only at its ends. In most battery modules every cell sits on a cooled surface. So I extended the model to two dimensions, put a cold plate under the cells, and swapped my illustrative cell for a published 25 Ah one.<Cite id="feng2015 feng2014" />
+
+<Figure kind="Table" caption="The published 25 Ah cell. The last column is the normal-use peak with the cold plate, at the thinnest layer that contains the failure.">
+
+| Barrier | Ends only (mm) | Cold plate (mm) | Peak (°C) |
+| --- | ---: | ---: | ---: |
+| Silica aerogel | 3.98 | 1.42 | 38.7 |
+| Graphene thermal switch | 6.32 | 2.58 | 37.9 |
+| Ceramic fiber | 7.02 | 2.58 | 38.6 |
+| Mica paper | 10.52 | 4.22 | 38.1 |
+| Silicone gap pad | 16.12 | 7.25 | 36.8 |
+| Paraffin–graphite composite | 16.59 | 7.25 | 36.3 |
+
+</Figure>
+
+Every barrier can be less than half as thick, because the plate cools the failed cell and also carries off what leaks into its neighbor. The larger change is in the last column. The peaks all fall within 2.4 °C of each other. Everyday heat now leaves through the bottom of each cell and hardly crosses the barriers, so an insulator no longer traps it.
+
+That removes most of the reason to switch. Aerogel, the material that ran at 79 °C in the end-cooled stack, now needs the thinnest layer and runs less than 1 °C warmer than the graphene switch. The switch earns its place when heat has to pass through the barriers, or when the contact with the plate is poor: with a quarter of the assumed plate cooling, aerogel's penalty grows back to 6.5 °C.
+
+## So what does it have to do?
+
+It has to keep its hot conductance, $k_\text{off}/L$, low enough that the failed cell loses heat to the cooling system faster than it leaks into its neighbor. It has to do that at the first gap, at the temperatures of a burning cell. Both cooling layouts agree on that.
+
+Whether it also has to conduct well the rest of the time depends on the pack. If everyday heat must cross the barriers, it does, and a switch is worth having. If every cell has its own path to a cold plate, a thin insulator that holds up at high temperature is enough.
+
+## What this leaves out
+
+- **The cells are simplified.** Outside the cold plate section, the cell and reaction parameters are order-of-magnitude values that I have not fitted to a real cell. In that section, the plate cooling and the conductivity along the cell are assumed. Trust the trends more than the temperatures and times.
+- **The threshold depends on the cooling.** $h/3$ describes the end-cooled stack and is not a design rule.
+- **Fire is more than conduction.** Venting, flames, hot gas and contact resistance are not modeled, and in real failures they can carry much of the energy.
+- **These are simulations.** They have not been tested on a real module or peer reviewed.
+
+## What I would measure next
+
+The most useful experiment is also the plainest one: measure $k(T)$ for a candidate barrier all the way up to failure temperatures, then cycle it and check that it still switches. After that, fitting the chemistry to calorimetry data would replace my placeholder kinetics.
+
+The [full paper](/papers/switchable-barrier-runaway.pdf), with Ryan Loden and Alexandra Quick, goes further. It screens 452 silicone recipes for a switch made from commercial ingredients, and reports our first measurements on porous titanium dioxide foams. The solver [code](https://github.com/adityameenak/switchable-barrier-runaway) is on GitHub.

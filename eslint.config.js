@@ -41,7 +41,7 @@ export default [
 
   // Serverless functions and build config (Node)
   {
-    files: ['api/**/*.js', '*.config.js'],
+    files: ['api/**/*.js', 'build/**/*.js', '*.config.js'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

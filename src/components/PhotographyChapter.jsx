@@ -71,11 +71,11 @@ export default function PhotographyChapter() {
   const [stripRef, near] = useNearViewport();
 
   return (
-    <section ref={ref} id="photography" className="section">
+    <section ref={ref} id="photography" className="home-section">
       <div className="frame">
-        <header className="section-head" data-reveal>
-          <h2 className="section-title">Photography</h2>
-          <p className="section-desc">A few frames from my travels.</p>
+        <header className="home-section__head home-section__head--row" data-reveal>
+          <h2 className="home-section__title">Photography</h2>
+          <p className="home-section__note">A few frames from my travels.</p>
         </header>
       </div>
 

@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import writing from './build/writing.js'
 
 // Canned streamed reply for UI work without an API key (ADI_AI_MOCK=1 npm run dev).
 const MOCK_REPLY = `Adi interned at **Samsung Semiconductor** in Austin as a photolithography and metrology intern, using software and data to improve how a fab lines up and inspects wafers.
@@ -51,7 +52,7 @@ export default defineConfig(({ mode }) => {
   // '' prefix loads non-VITE_ vars for the dev API only; they are never exposed to the client bundle.
   const env = loadEnv(mode, process.cwd(), '')
   return {
-    plugins: [react(), adiApiDev(env)],
+    plugins: [writing(), react({ include: /\.(mdx|jsx?|tsx?)$/ }), adiApiDev(env)],
     base: '/',
   }
 })

@@ -9,9 +9,16 @@ const RESUME_PDF = '/resume.pdf';
 const NAV_LINKS = [
   { label: 'Projects',   href: '/projects' },
   { label: 'Experience', href: '/experience' },
+  { label: 'Writing',    href: '/writing' },
   { label: 'Education',  href: '/education' },
   { label: 'Contact',    href: '/contact' },
 ];
+
+/** 'page' on the link's own page, 'true' on a page beneath it (an article under Writing). */
+function currentState(pathname, href) {
+  if (pathname.replace(/\/$/, '') === href) return 'page';
+  return pathname.startsWith(`${href}/`) ? 'true' : undefined;
+}
 
 export default function SparseHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -65,8 +72,8 @@ export default function SparseHeader() {
                 key={link.label}
                 href={link.href}
                 onClick={(e) => go(e, link.href)}
-                className={`nav-link${location.pathname === link.href ? ' is-active' : ''}`}
-                aria-current={location.pathname === link.href ? 'page' : undefined}
+                className={`nav-link${currentState(location.pathname, link.href) ? ' is-active' : ''}`}
+                aria-current={currentState(location.pathname, link.href)}
               >
                 {link.label}
               </a>
@@ -107,7 +114,7 @@ export default function SparseHeader() {
                 key={link.label}
                 href={link.href}
                 onClick={(e) => go(e, link.href)}
-                aria-current={location.pathname === link.href ? 'page' : undefined}
+                aria-current={currentState(location.pathname, link.href)}
               >
                 {link.label}
               </a>

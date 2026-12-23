@@ -5,6 +5,7 @@ export const personalInfo = {
   email: "adityameenakshisundaram@gmail.com",
   linkedin: "https://www.linkedin.com/in/adityameenakshi/",
   github: "https://github.com/adityameenak",
+  farHash: "https://thefarhash.substack.com/",
   location: "College Station, TX"
 };
 
@@ -24,16 +25,17 @@ export const about = {
 export const experience = [
   {
     id: 4,
+    slug: "tesla",
     status: "incoming",
     role: "Cell Qualification and Characterization Intern",
     company: "Tesla",
     org: "Tesla",
     period: "Sparks, NV • Incoming Jan 2027",
-    icon: "cell",
     logos: ["tesla"],
   },
   {
     id: 1,
+    slug: "samsung",
     role: "Photolithography & Metrology Intern",
     company: "Samsung Semiconductor",
     period: "Austin, TX • May 2026 – Aug 2026",
@@ -44,13 +46,11 @@ export const experience = [
       "Automated lot-level overlay metrology skip-factor resets with Python and SQL, restoring process-specific defaults while saving 50 engineering hours per week"
     ],
     tags: ["Photolithography", "Metrology", "Process Control"],
-    icon: "wafer",
     logos: ["samsung"],
     summary: "A summer on the Photo Innovation and Metrology team in a high-volume chip fab, turning fab data into tools engineers actually use: code, statistics and machine learning applied to alignment, defects and throughput.",
     org: "Samsung Semiconductor",
     place: "Austin, TX",
     blurb: "Turned fab data into tools engineers actually use: statistics, code and machine learning for alignment, defects and throughput.",
-    stats: [["300–400", "wafers/day recovered"], ["250", "engineering hours saved a year"], ["84%", "defect classifier accuracy"]],
     cases: [
       {
         tag: "Process control",
@@ -115,6 +115,7 @@ export const experience = [
   },
   {
     id: 3,
+    slug: "green-lab",
     role: "Undergraduate Researcher, Green Lab",
     company: "Artie McFerrin Department of Chemical Engineering, Texas A&M University",
     period: "College Station, TX • Aug 2025 – Present",
@@ -125,14 +126,11 @@ export const experience = [
       "Achieved 92% SiC phase purity via XRD, characterized fiber morphology and coating integrity via SEM, and evaluated roll-to-roll RF heating using a copper applicator at 100–200 MHz and 1–10 W"
     ],
     tags: ["Silicon Carbide", "Polymer-Derived Ceramics", "Materials Science"],
-    icon: "furnace",
     logos: ["tamu"],
     summary: "Turning a liquid polymer into conductive silicon carbide fibers that heat up in a radio-frequency field, and finding how low the bake temperature can go.",
     org: "Texas A&M · Green Lab",
     place: "College Station, TX",
     blurb: "Turning a liquid polymer into conductive silicon carbide fibers, and finding how low the bake temperature can go.",
-    stats: [["92%", "SiC phase purity"], ["750–800 °C", "where conductivity switches on"], ["10+", "controlled furnace runs"]],
-    poster: "pyrolysis",
     walkthrough: {
       title: "From liquid polymer to conductive ceramic",
       subtitle: "Polymer-derived silicon carbide · Green Lab",
@@ -180,6 +178,7 @@ export const experience = [
   },
   {
     id: 2,
+    slug: "samsung-fellowship",
     role: "Samsung Semiconductor Research Fellow",
     company: "Samsung Semiconductor & Artie McFerrin Department of Chemical Engineering",
     period: "College Station, TX • Jan 2026 – Dec 2026",
@@ -190,14 +189,11 @@ export const experience = [
       "Built a verified 1D finite-volume model of a 5-cell battery stack in Python; swept 361 barrier designs and identified a simulation-predicted hot-state conductance threshold of ~32 W m⁻² K⁻¹ for suppressing runaway propagation"
     ],
     tags: ["Battery Safety", "Thermal Management", "Simulation"],
-    icon: "battery",
     logos: ["samsung", "tamu"],
     summary: "Building a coating that acts like a fuse for heat: it carries heat away from battery cells normally, then turns insulating when one fails, to stop thermal runaway from spreading.",
     org: "Samsung Semiconductor × Texas A&M",
     place: "College Station, TX",
     blurb: "Building a coating that acts like a fuse for heat, so one failing battery cell can't set off the next.",
-    stats: [["65 wt%", "strongest indium composition"], ["361", "barrier designs simulated"], ["~32 W/m²·K", "hot-state limit found"]],
-    poster: "switch",
     researchPoster: {
       src: "/images/research/thermal-runaway-poster.jpg",
       pdf: "/papers/thermal-runaway-poster.pdf",
@@ -244,7 +240,7 @@ export const experience = [
         },
         {
           title: "Simulated it at the battery-pack scale",
-          text: "Built a verified finite-volume model of a 5-cell battery stack in Python and swept 361 barrier designs to see which ones stop runaway from spreading. Then compared six real barrier materials using datasheet and literature properties, and screened 452 filled-silicone recipes to pick one worth making.",
+          text: "Built a verified finite-volume model of a 5-cell battery stack in Python and swept 361 barrier designs to see which ones stop runaway from spreading. Then compared six real barrier materials using datasheet and literature properties, and screened 452 filled-silicone recipes to pick one worth making. A 2D version adds a cold plate under a published 25 Ah cell.",
           diagram: "stack",
           caption: "Five cells in a row. The first is in thermal runaway, and the switched-off barrier next to it keeps the heat from reaching the others.",
           links: [
@@ -259,6 +255,8 @@ export const experience = [
         "A switching barrier kept cells as cool as an ordinary heat-spreading barrier in normal use, while still containing runaway to the first cell.",
         "Of six real barrier materials, a published graphene/microsphere thermal switch did best: it stopped runaway at 3.5 mm while running within 1 K of an ideal conductor in normal use.",
         "Out of 452 silicone recipes, the pick is 40 vol% expandable microspheres with 20 vol% Al(OH)₃. It stops runaway at 2.9 mm with a 42 °C normal-use peak, using only commercial ingredients.",
+        "Those results are for a stack cooled only at its ends. With a cold plate under every cell, all the materials run at 36.3–38.7 °C, switching matters much less, and aerogel needs the thinnest layer, 1.4 mm.",
+        "In the lab, porous TiO₂ nanowire–CaCO₃ foams kept a low conductivity of 0.19–0.37 W/m·K after an hour at 900 °C. They insulate, but they do not switch. This is preliminary work with Ryan Loden, Alexandra Quick and Sreeram Vaddiraju.",
       ],
     },
   }
@@ -295,18 +293,18 @@ export const projects = [
     slug: "switchable-thermal-barriers",
     summary: "A simulated battery pack testing a barrier that carries heat away in normal use and insulates when a cell fails.",
     field: "Heat transfer · Battery safety",
-    description: "When one battery cell overheats, it can set off its neighbors like dominoes. The barrier between cells has two opposite jobs: let heat escape on a normal day, and block it when a cell fails. I built a simulation of a battery pack to test a barrier that works like a fuse for heat, conducting while it is cool and insulating once it gets hot. Then I used it to compare six real barrier materials and screen 452 silicone recipes, ending with one formulation worth making and testing.",
-    shortDescription: "When one battery cell overheats, it can set off its neighbors like dominoes. I simulated a pack to test a barrier that works like a fuse for heat: it conducts while cells are cool and insulates once one fails. Then I compared six real materials and screened 452 silicone recipes for one worth making.",
+    description: "When one battery cell overheats, it can set off its neighbors like dominoes. The barrier between cells has two opposite jobs: let heat escape on a normal day, and block it when a cell fails. I built a simulation of a battery pack to test a barrier that works like a fuse for heat, conducting while it is cool and insulating once it gets hot. Then I used it to compare six real barrier materials and screen 452 silicone recipes. Adding a cold plate under every cell showed the limit of the idea: the switch loses most of its advantage, and a thin static insulator does the job.",
+    shortDescription: "When one battery cell overheats, it can set off its neighbors like dominoes. I simulated a pack to test a barrier that works like a fuse for heat: it conducts while cells are cool and insulates once one fails. Then I compared six real materials, screened 452 silicone recipes, and found that a cold plate under every cell removes most of the switch’s advantage.",
     image: { src: "/images/projects/battery-heatmap.jpg", alt: "Heatmap from the simulation: with a conductor heat spreads to all five cells, with the switchable barrier it stays in cell 1" },
-    paperImage: { src: "/images/projects/paper-first-page.jpg", alt: "First page of the technical report" },
+    paperImage: { src: "/images/projects/paper-first-page.jpg", alt: "First page of the November 2026 technical report" },
     stats: [["1 of 5", "cells lost with the switch"], ["361", "designs simulated"], ["452", "silicone recipes screened"]],
     tags: ["Python", "Simulation", "Battery Safety", "Heat Transfer"],
-    type: "Research · Technical report",
+    type: "Research · Paper",
     category: "research",
     featured: true,
     lead: true,
     walkthrough: "battery",
-    status: "Report",
+    status: "Paper",
     links: [
       { label: "Read the paper", href: "/papers/switchable-barrier-runaway.pdf", primary: true },
       { label: "Code on GitHub", href: "https://github.com/adityameenak/switchable-barrier-runaway" },
@@ -393,22 +391,6 @@ export const projects = [
     githubUrl: null,
   },
   {
-    id: 4,
-    title: "Substack",
-    summary: "Long-form articles on semiconductor manufacturing, materials and energy storage.",
-    field: "Substack",
-    description: "Long-form writing on semiconductors, sustainable energy, and emerging technologies — covering topics like advanced packaging, quantum computing, and digital twins.",
-    shortDescription: "30+ long-form articles on semiconductor manufacturing, materials and energy storage, with 400+ monthly readers.",
-    image: { src: "/images/projects/substack.jpg", alt: "Recent articles on Aditya's Substack" },
-    type: "Writing",
-    tags: ["Writing", "Semiconductors", "Sustainability"],
-    category: "writing",
-    featured: true,
-    status: "Live",
-    demoUrl: "https://adimeenak.substack.com/",
-    githubUrl: null,
-  },
-  {
     id: 6,
     title: "NFL Big Data Bowl 2027",
     slug: "nfl-pass-rush",
@@ -425,22 +407,6 @@ export const projects = [
     demoUrl: "https://www.kaggle.com/code/adityameenakshi/draft-capital-buys-snaps-movement-buys-pressure",
     githubUrl: null,
   },
-  {
-    id: 7,
-    title: "The Far Hash",
-    summary: "College football matchups, the playoff race and the coaching carousel, written for fun.",
-    field: "Substack · Just for fun",
-    description: "A college football Substack I write for fun, covering Saturday's biggest matchups, the playoff race, rankings, recruiting and the coaching carousel, with independent analysis and unfiltered opinions.",
-    shortDescription: "My college football Substack, written for fun: weekly winners and losers, the playoff race, and where the coaching carousel lands.",
-    image: { src: "/images/projects/far-hash.jpg", alt: "The Far Hash wordmark with a football banner" },
-    type: "Writing · Just for fun",
-    tags: ["Writing", "College Football"],
-    category: "writing",
-    featured: true,
-    status: "Live",
-    demoUrl: "https://thefarhash.substack.com/",
-    githubUrl: null,
-  },
 ];
 
 // Project filter categories
@@ -449,41 +415,7 @@ export const projectCategories = [
   { id: 'research', label: 'Research' },
   { id: 'web', label: 'Web' },
   { id: 'sustainability', label: 'Sustainability' },
-  { id: 'writing', label: 'Writing' },
 ];
-
-export const writing = {
-  description: "I've published 30+ long-form articles on semiconductor manufacturing, materials, and energy storage, analyzing process physics, materials tradeoffs, and supply-chain limits across EUV lithography and advanced packaging for 400+ monthly readers.",
-  platform: "Substack",
-  readers: "400+",
-  substackUrl: "https://adimeenak.substack.com/",
-  articles: [
-    {
-      id: 1,
-      title: "Stacked, Bonded, Fused: The Era Of Advanced Packaging",
-      excerpt: "How chiplet architectures and 3D integration are reshaping semiconductor manufacturing and enabling the next generation of high-performance computing.",
-      date: "Jan 2026",
-      tag: "Semiconductors",
-      url: "https://adimeenak.substack.com/"
-    },
-    {
-      id: 2,
-      title: "Quantum Computing - The Next Frontier",
-      excerpt: "Breaking down quantum computing fundamentals, current hardware approaches, and the engineering challenges standing between us and practical quantum advantage.",
-      date: "Dec 2025",
-      tag: "Emerging Tech",
-      url: "https://adimeenak.substack.com/"
-    },
-    {
-      id: 3,
-      title: "Digital Twins And The Future Of Renewable Energy",
-      excerpt: "Exploring how digital twin technology is optimizing wind farms, solar installations, and grid infrastructure for maximum efficiency and reliability.",
-      date: "Nov 2025",
-      tag: "Sustainability",
-      url: "https://adimeenak.substack.com/"
-    }
-  ]
-};
 
 export const leadership = [];
 

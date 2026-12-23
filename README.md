@@ -61,15 +61,22 @@ All website content is centralized in `src/data/content.js`. Edit this file to u
 - Personal information
 - Experience entries
 - Projects
-- Writing samples
 - Leadership roles
 - Contact information
+
+### Writing
+
+Articles are `.mdx` files in `src/content/writing/`: one file per article, with
+its metadata at the top. Listings and routes are generated from the files, and
+drafts are left out of production builds. See
+[the authoring guide](src/content/writing/README.md).
 
 ## Project Structure
 
 ```
 portfolio-website/
 ├── api/                     # Vercel serverless function for adi.ai
+├── build/writing.js         # Vite plugin: MDX, article index, per-article page heads
 ├── knowledge/               # adi.ai's knowledge base (Markdown + links.json)
 ├── public/                  # Images, favicons, resume, papers
 ├── src/
@@ -77,15 +84,16 @@ portfolio-website/
 │   │   ├── SparseHeader.jsx       # Top bar: wordmark, nav, theme toggle
 │   │   ├── IntroOverlay.jsx       # First-visit intro
 │   │   ├── HeroChapter.jsx        # Home page hero
-│   │   ├── ProjectsChapter.jsx    # Projects grid
-│   │   ├── ExperienceChapter.jsx  # Experience cards
-│   │   ├── EducationChapter.jsx   # Education
+│   │   ├── HomeSection.jsx        # Layout shared by the home page sections
+│   │   ├── ExperienceSummary.jsx, SelectedProjects.jsx, EducationSummary.jsx  # Home versions
+│   │   ├── ExperienceChapter.jsx, ProjectsChapter.jsx, EducationChapter.jsx   # Full pages
 │   │   ├── FooterContact.jsx      # Contact footer
-│   │   ├── StatRow.jsx
+│   │   ├── writing/               # Writing lists, article layout, figures, citations
 │   │   ├── assistant/             # adi.ai launcher and chat panel
-│   │   ├── experience/            # Company logos, role icons, diagrams
+│   │   ├── experience/            # Company logos, diagrams
 │   │   └── walkthrough/           # Project and experience walkthroughs
-│   ├── pages/               # Projects, Experience, Education, Contact
+│   ├── content/writing/     # Articles (.mdx)
+│   ├── pages/               # Projects, Experience, Writing, Article, Education, Contact
 │   ├── hooks/               # useTheme, useReveal, useReducedMotion
 │   ├── data/
 │   │   └── content.js       # All website content

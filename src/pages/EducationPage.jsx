@@ -7,7 +7,7 @@ export default function EducationPage() {
     <div className="site">
       <SparseHeader />
       <main>
-        <EducationChapter titleAs="h1" />
+        <EducationChapter />
       </main>
       <FooterContact />
     </div>

@@ -7,7 +7,7 @@ export default function ExperiencePage() {
     <div className="site">
       <SparseHeader />
       <main>
-        <ExperienceChapter titleAs="h1" />
+        <ExperienceChapter />
       </main>
       <FooterContact />
     </div>
