@@ -1,6 +1,8 @@
 /* Article pages: a 720px text column, with room beside it for the contents rail and wide figures. */
 .article { --measure: 720px; padding-top: clamp(28px, 4vw, 48px); }
 .article__header, .article__body, .toc-inline { width: 100%; max-width: var(--measure); margin-inline: auto; }
+/* Articles keep a wider frame than the rest of the site, for the contents rail and wide figures. */
+.site:has(.article) { --frame: 1120px; }
 .article-loading { min-height: 100vh; }
 .article-notice p { margin-top: 16px; }
 

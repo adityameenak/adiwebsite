@@ -1,6 +1,7 @@
 import SparseHeader from './components/SparseHeader';
 import HeroChapter from './components/HeroChapter';
 import ExperienceSummary from './components/ExperienceSummary';
+import ResearchSummary from './components/ResearchSummary';
 import SelectedProjects from './components/SelectedProjects';
 import WritingChapter from './components/writing/WritingChapter';
 import EducationSummary from './components/EducationSummary';
@@ -16,6 +17,7 @@ export default function App() {
       <main>
         <HeroChapter />
         <ExperienceSummary />
+        <ResearchSummary />
         <SelectedProjects />
         <WritingChapter />
         <EducationSummary />

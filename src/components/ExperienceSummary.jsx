@@ -4,12 +4,14 @@ import HomeSection from './HomeSection';
 import CompanyLogo from './experience/CompanyLogo';
 import { splitPeriod } from './experience/period';
 
-/** Home-page experience: one row per role. The case studies live on /experience. */
+const industry = experience.filter((job) => job.kind !== 'research');
+
+/** Home-page experience: one row per industry role. The case studies live on /experience. */
 export default function ExperienceSummary() {
   return (
     <HomeSection id="experience" title="Experience" link={{ label: 'Case studies', to: '/experience' }}>
       <ul className="roles">
-        {experience.map((job) => {
+        {industry.map((job) => {
           const { dates } = splitPeriod(job.period);
           return (
             <li key={job.id} className="role">

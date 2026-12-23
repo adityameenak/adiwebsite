@@ -2,10 +2,10 @@ import { Suspense, lazy, useState } from 'react';
 import { experience } from '../data/content';
 import { useReveal } from '../hooks/useReveal';
 import CompanyLogo from './experience/CompanyLogo';
+import RoleWatch, { PLAY_ICON } from './experience/RoleWatch';
 import { splitPeriod } from './experience/period';
 // Keep the diagrams and walkthroughs out of the home-page bundle.
 const Diagram = lazy(() => import('./experience/diagrams'));
-const ExperienceWalkthrough = lazy(() => import('./walkthrough/ExperienceWalkthrough'));
 const SamsungWalkthrough = lazy(() => import('./walkthrough/SamsungWalkthrough'));
 
 /**
@@ -13,7 +13,8 @@ const SamsungWalkthrough = lazy(() => import('./walkthrough/SamsungWalkthrough')
  * Approach → Result, each with a schematic diagram and a "What is …?"
  * explainer. Research roles (kind: "research") are one project, so they tell a
  * single story instead: the project → how it was approached → what was
- * discovered. The home page shows ExperienceSummary.
+ * discovered. The home page shows
+ * ExperienceSummary and ResearchSummary.
  */
 export default function ExperienceChapter() {
   const ref = useReveal({ threshold: 0.04 });
@@ -39,7 +40,6 @@ export default function ExperienceChapter() {
 }
 
 function RoleHeader({ job }) {
-  const [open, setOpen] = useState(false);
   const { place, dates } = splitPeriod(job.period);
   return (
     <header className="xp-head">
@@ -50,25 +50,12 @@ function RoleHeader({ job }) {
           <span className="xp-head__dates">{[dates, place].filter(Boolean).join(' · ')}</span>
         </p>
         {job.summary && <p className="xp-head__story">{job.summary}</p>}
-        {job.walkthrough && (
-          <button type="button" className="watch" aria-haspopup="dialog" aria-label={`Watch how it works: ${job.role}`} onClick={() => setOpen(true)}>
-            {PLAY_ICON} Watch how it works
-          </button>
-        )}
+        <RoleWatch job={job} />
       </div>
       <CompanyLogo names={job.logos} size="sm" className="xp-head__logo" />
-      {open && (
-        <Suspense fallback={null}>
-          <ExperienceWalkthrough walkthrough={job.walkthrough} onClose={() => setOpen(false)} />
-        </Suspense>
-      )}
     </header>
   );
 }
-
-const PLAY_ICON = (
-  <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
-);
 
 /** A case's "how it works" control and the player it opens. */
 function CaseWatch({ c, className, children }) {

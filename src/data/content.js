@@ -117,6 +117,8 @@ export const experience = [
     id: 3,
     slug: "green-lab",
     role: "Undergraduate Researcher, Green Lab",
+    position: "Undergraduate Researcher",
+    group: "Green Lab · Dr. Micah Green",
     company: "Artie McFerrin Department of Chemical Engineering, Texas A&M University",
     period: "College Station, TX • Aug 2025 – Present",
     description: [
@@ -180,6 +182,8 @@ export const experience = [
     id: 2,
     slug: "samsung-fellowship",
     role: "Samsung Semiconductor Research Fellow",
+    position: "Undergraduate Research Fellow",
+    group: "Samsung Semiconductor × Texas A&M",
     company: "Samsung Semiconductor & Artie McFerrin Department of Chemical Engineering",
     period: "College Station, TX • Jan 2026 – Dec 2026",
     description: [
@@ -423,6 +427,7 @@ export const education = {
   school: "Texas A&M University",
   degree: "Bachelor of Science",
   major: "Honors Chemical Engineering",
+  short: "B.S. in Chemical Engineering (Honors)",
   gpa: "3.93/4.00",
   graduationDate: "December 2028",
   location: "College Station, TX"
