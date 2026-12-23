@@ -31,9 +31,8 @@ references:                     # optional, numbered in this order
 ---
 ```
 
-Papers belong to their project first: link them in `ProjectsChapter.jsx` and
-`projects/dossiers.jsx`. To list one in Writing as well, add an `.mdx` file with
-`link: /papers/….pdf` and an empty body.
+Writing is for research sprints only. Papers stay with their project: link them in
+`ProjectsChapter.jsx` and `dossiers.jsx`, not here.
 
 ## Formatting
 
