@@ -50,7 +50,7 @@ export const experience = [
     summary: "A summer on the Photo Innovation and Metrology team in a high-volume chip fab, turning fab data into tools engineers actually use: code, statistics and machine learning applied to alignment, defects and throughput.",
     org: "Samsung Semiconductor",
     place: "Austin, TX",
-    blurb: "Turned fab data into tools engineers actually use: statistics, code and machine learning for alignment, defects and throughput.",
+    blurb: "Developed data-driven tools for lithography alignment, defect detection, and throughput optimization.",
     cases: [
       {
         tag: "Process control",

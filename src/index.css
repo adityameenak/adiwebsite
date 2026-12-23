@@ -254,7 +254,6 @@
   margin-top: 20px; max-width: 620px; font-family: var(--serif); font-size: 21px;
   line-height: 1.42; color: var(--ink); text-wrap: balance;
 }
-.hero__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 14.5px; }
 .hero__photo { margin: 0; position: relative; }
 .hero__photo img {
   display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
@@ -480,9 +479,9 @@
 @media (max-width: 1399px) { .site-footer { padding-bottom: 76px; } }
 
 /* Taller click and tap targets for small text links, with no change in layout */
-.hero__links a, .section-link, .site-footer__links a, .case__link,
+.section-link, .site-footer__links a, .case__link,
 .rs-poster__head a, .role__title a, .wr-item__title a { position: relative; }
-.hero__links a::before, .section-link::before, .site-footer__links a::before, .case__link::before,
+.section-link::before, .site-footer__links a::before, .case__link::before,
 .rs-poster__head a::before, .watch::before { content: ''; position: absolute; inset: -4px 0; }
 
 /* ── Contact page ── */

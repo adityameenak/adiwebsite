@@ -24,7 +24,7 @@ A researcher's personal site: warm paper, dark ink, Aggie maroon. Quiet, specifi
 - Lists are separated by hairlines, not boxed in cards.
 - Two hairlines: `--rule-section` opens a section, the lighter `--rule` separates rows inside it.
 - Vertical rhythm uses `--section-gap`, `--section-top` and `--row-gap`.
-- Hero: name and intro beside the portrait, plain text links, then the "Now" line.
+- Hero: name and intro beside the portrait, then the "Now" line.
 - Home order: hero, experience (industry), research, selected projects, writing, education, photography, contact footer.
 - Research sits in two columns on the project index's grid; each entry links to its case study and walkthrough.
 - Home education is school and degree only.

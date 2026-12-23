@@ -1,4 +1,4 @@
-import { personalInfo, about } from '../data/content';
+import { about } from '../data/content';
 
 /** A term in the intro, linked to the Wikipedia article that explains it. */
 function WikiLink({ page, children }) {
@@ -18,12 +18,6 @@ export default function HeroChapter() {
             <WikiLink page="Computational_materials_science">computational materials science</WikiLink>,{' '}
             <WikiLink page="Physics-informed_neural_networks">scientific machine learning</WikiLink>, and{' '}
             <WikiLink page="Battery_pack">battery systems</WikiLink>.
-          </p>
-
-          <p className="hero__links">
-            <a className="ulink" href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a className="ulink" href={personalInfo.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a className="ulink" href={`mailto:${personalInfo.email}`}>Email</a>
           </p>
         </div>
 
