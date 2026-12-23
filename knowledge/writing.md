@@ -5,7 +5,8 @@
 - The Writing page (link id: writing) is where Adi publishes technical writing: research notes and computational experiments.
 - It covers computational materials science, materials informatics, battery modeling, scientific machine learning and independent research sprints.
 - Listed there: the paper "Temperature-switchable thermal barriers against thermal runaway propagation" (December 2026, PDF, link id: switchable-barrier-paper), by Aditya Meenakshisundaram, Ryan Loden and Alexandra Quick. See research.md.
-- No articles are published there yet. His Lunar Regolith Battery paper is with its project; see projects.md.
+- Article: "What does a battery barrier have to do when a cell fails?" (December 23, 2026, link id: battery-barrier-article). A plain-language walk through the battery barrier simulations: the two jobs of a barrier, the hot-state conductance threshold of about 32 W/m²·K, the mesh problem, six real materials, and why a cold plate under every cell removes most of the switch's advantage.
+- His Lunar Regolith Battery paper is with its project; see projects.md.
 
 ## Earlier articles on Substack
 

@@ -26,7 +26,7 @@
       "label": "Read his writing",
       "route": "/writing",
       "section": "writing",
-      "description": "Technical writing on this site: research notes and computational experiments. Lists the switchable thermal barrier paper; no articles published yet"
+      "description": "Technical writing on this site: research notes and computational experiments. Lists the battery barrier article and the switchable thermal barrier paper"
     },
     {
       "id": "education",
@@ -87,6 +87,12 @@
       "route": "/projects",
       "section": "project-switchable-thermal-barriers-against-battery-runaway",
       "description": "Project card for the switchable thermal barrier simulation"
+    },
+    {
+      "id": "battery-barrier-article",
+      "label": "Read the article",
+      "route": "/writing/switchable-thermal-barriers",
+      "description": "Article: What does a battery barrier have to do when a cell fails?"
     },
     {
       "id": "switchable-barrier-paper",

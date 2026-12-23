@@ -37,7 +37,7 @@ Papers belong to their project first: link them in `ProjectsChapter.jsx` and
 
 ## Formatting
 
-`switchable-thermal-barriers.mdx` is a draft that uses all of this.
+`switchable-thermal-barriers.mdx` uses all of this.
 
 | You want | Write |
 | --- | --- |
