@@ -1,0 +1,182 @@
+---
+title: Is porosity enough to predict thermal conductivity?
+date: 2026-12-23
+category: Thermal transport
+description: Two materials can share a composition and a porosity and still conduct heat differently. I simulated different pore arrangements at 30% porosity to see how much the layout matters.
+---
+
+## Introduction
+Porosity is an important parameter when evaluating the thermal properties of a material. Introducing pores into a conductive solid reduces its effective thermal conductivity when the pore phase is less conductive than the solid. However, porosity tells us how much of a material is occupied by pores, not how those pores are distributed.
+
+Consider two materials with identical compositions and porosities. One contains small pores dispersed throughout the material, while the other contains larger, spatially clustered pores. Would both materials conduct heat equally well?
+
+I wanted to explore this question computationally by developing a two-dimensional heat conduction model in Python, allowing me to independently control pore morphology while keeping porosity and constituent thermal conductivities constant.
+
+## Establishing the theoretical limits
+Before introducing randomly generated microstructures, it is useful to consider two geometrically simple configurations: layers arranged parallel and perpendicular to the direction of heat flow.
+
+For this investigation, I defined a hypothetical two-phase material with the following properties:
+
+<Figure kind="Table" caption="Properties of the hypothetical two-phase material.">
+
+| Property                  | Value        |
+| ------------------------- | -----------: |
+| Solid thermal conductivity | 10 W/(m·K)   |
+| Pore thermal conductivity  | 0.1 W/(m·K)  |
+| Porosity                   | 30%          |
+
+</Figure>
+
+When the phases are arranged parallel to heat flow, both phases continue to provide pathways for heat conduction through the material. The effective thermal conductivity is therefore given by the weighted arithmetic mean:
+
+$$
+k_{\parallel}=(1-\phi)k_s+\phi k_p \tag{1}
+$$
+
+Here, $\phi$ represents porosity, while $k_s$ and $k_p$ represent the thermal conductivities of the solid and pore phases, respectively.
+
+For the specified material properties, this gives an effective conductivity of 7.03 W/(m·K).
+
+The perpendicular arrangement behaves differently. Heat must pass through both phases in series, meaning the low-conductivity pore region introduces significant thermal resistance. The effective thermal conductivity is given by the weighted harmonic mean:
+
+$$
+k_{\perp}=\left(\frac{1-\phi}{k_s}+\frac{\phi}{k_p}\right)^{-1} \tag{2}
+$$
+
+This results in an effective conductivity of approximately 0.326 W/(m·K).
+
+Despite having identical properties, the parallel configuration conducts heat approximately 21.6 times better than the perpendicular configuration. This provides us with a useful starting point for investigating more complex microstructures.
+
+## Building the computational model
+I discretized the material into a 60 × 60 two-dimensional grid, assigning each cell a thermal conductivity corresponding to either the solid or pore phase.
+
+Four initial microstructures were generated: parallel layers, perpendicular layers, randomly distributed pores, and spatially clustered pores. Each microstructure was held at exactly 30% porosity.
+
+<Figure
+  src="/images/writing/porosity-and-thermal-conductivity/microstructures.png"
+  width={1835}
+  height={1898}
+  alt="Four square grids of solid and pore cells: a pore layer along the top (parallel), a pore layer down the left side (perpendicular), pores scattered cell by cell (random), and pores gathered into large patches (clustered)."
+  caption="Four microstructures with identical porosity and constituent thermal conductivities. Heat flow is imposed from left to right."
+/>
+
+The governing equation for steady-state heat conduction without internal heat generation is:
+
+$$
+\nabla\cdot(k(\mathbf{x})\nabla T)=0 \tag{3}
+$$
+
+I solved this equation using a finite-volume method, imposing temperatures of 100 °C and 25 °C on the left and right boundaries, respectively, while insulating the lower and upper boundaries.
+
+Because thermal conductivity varies spatially throughout the domain, I used harmonic averaging to calculate the conductivity at interfaces between adjacent cells. This accounts for the thermal resistance of neighboring phases.
+
+After obtaining the steady-state temperature distribution, I calculated the effective thermal conductivity from the resulting heat transfer rate:
+
+$$
+k_{\mathrm{eff}}=\frac{QL}{A\Delta T} \tag{4}
+$$
+
+To verify the numerical implementation, I first simulated the parallel and perpendicular configurations and compared their results to their analytical solutions.
+
+<Figure kind="Table" caption="Simulated conductivity of the two layered configurations.">
+
+| Configuration | Numerical conductivity (W/(m·K)) |
+|---------------|-------------------------------:|
+| Parallel      |                       7.030000 |
+| Perpendicular |                       0.325733 |
+
+</Figure>
+
+Both configurations reproduced their analytical solutions to the reported precision, with relative energy imbalances on the order of $10^{-12}$ or smaller.
+
+This provided confidence in the numerical implementation before investigating more complicated geometries.
+
+## The influence of pore morphology
+I then generated 30 realizations of both randomly distributed and clustered microstructures and calculated their effective thermal conductivities.
+
+<Figure
+  src="/images/writing/porosity-and-thermal-conductivity/morphology_comparison.svg"
+  width={638}
+  height={386}
+  alt="Box plots of effective thermal conductivity. Parallel is about 7.0 and perpendicular about 0.33 W/m·K; random runs sit tightly around 2.4, and clustered runs spread from about 1.8 to 4.5."
+  caption="Distribution of effective thermal conductivities across four pore morphologies at constant porosity."
+/>
+
+The randomly distributed microstructures exhibited relatively consistent effective thermal conductivities. The clustered microstructures, however, generally exhibited higher conductivities and considerably greater variation between individual realizations.
+
+One possible explanation is the connectivity of the solid phase. When pores are dispersed throughout the material, they repeatedly interrupt conductive pathways. Clustering pores together may instead preserve larger, relatively uninterrupted regions of conductive material.
+
+However, clustering can also create substantial thermal bottlenecks depending on how those clusters are positioned. This could explain why the clustered microstructures displayed greater variability.
+
+This raised another question: how does the degree of pore clustering influence effective thermal conductivity?
+
+## Quantifying pore clustering
+To investigate this relationship systematically, I generated spatially correlated random fields using a Gaussian filter.
+
+The Gaussian smoothing parameter, $\sigma$, controls the spatial scale over which the random field is smoothed. A value of zero produces an uncorrelated field, while larger values generally produce more spatially correlated pore arrangements after thresholding.
+
+For each value of $\sigma$, I selected the highest 30% of field values as pore cells, ensuring that porosity remained constant throughout the investigation.
+
+I evaluated six smoothing scales and generated 30 microstructures for each, resulting in a total of 180 simulations.
+
+<Figure
+  src="/images/writing/porosity-and-thermal-conductivity/clustering_sweep.svg"
+  width={638}
+  height={386}
+  alt="Box plots of effective thermal conductivity at smoothing scales 0, 1, 2, 3, 5 and 8. The mean rises from about 2.4 to 4.3 W/m·K and the spread widens."
+  caption="Effective thermal conductivity as a function of Gaussian smoothing scale at 30% porosity."
+/>
+
+<Figure kind="Table" caption="Conductivity at each smoothing scale, over 30 microstructures each. All values are in W/(m·K).">
+
+| Smoothing scale | Mean conductivity | Standard deviation |
+|:----------------|------------------:|-------------------:|
+|               0 |             2.443 |              0.135 |
+|               1 |             3.156 |              0.236 |
+|               2 |             3.437 |              0.521 |
+|               3 |             3.445 |              0.693 |
+|               5 |             3.892 |              0.907 |
+|               8 |             4.259 |              0.969 |
+
+</Figure>
+
+Increasing the Gaussian smoothing scale from zero to eight increased mean effective thermal conductivity by approximately 74%.
+
+The increase in conductivity was accompanied by an increase in variability. The standard deviation of effective thermal conductivity increased by a factor of approximately 7.2 over the same range.
+
+Although increased clustering generally improved conductivity within the simulated microstructures, it also made conductivity less predictable from one realization to another. The substantially overlapping distributions indicate that clustering does not guarantee improved thermal transport in every individual configuration.
+
+## Does domain size matter?
+The increase in variability made me question whether the size of the computational domain was influencing the results.
+
+A small domain containing relatively large pore clusters may not adequately represent the statistical properties of a much larger material. A single cluster occupying a significant portion of the domain could disproportionately influence its effective conductivity.
+
+To investigate this, I increased the domain from 60 × 60 to 120 × 120 cells while maintaining the same cell size, porosity, and Gaussian smoothing scale.
+
+I repeated the simulations for the two extreme smoothing scales, $\sigma=0$ and $\sigma=8$.
+
+<Figure kind="Table" caption="Conductivity on the two domain sizes. All values are in W/(m·K).">
+
+| Smoothing scale | Domain    | Mean conductivity | Standard deviation |
+|:----------------|-----------|------------------:|-------------------:|
+|               0 | 60 × 60   |             2.443 |              0.135 |
+|               0 | 120 × 120 |             2.445 |              0.044 |
+|               8 | 60 × 60   |             4.259 |              0.969 |
+|               8 | 120 × 120 |             3.973 |              0.654 |
+
+</Figure>
+
+For the uncorrelated microstructures, mean conductivity remained nearly unchanged, while the standard deviation decreased by approximately 68%.
+
+The strongly clustered microstructures also exhibited reduced variability on the larger domain, although the reduction was less pronounced. Their mean conductivity decreased by approximately 6.7%, suggesting that the smaller domain may not fully capture their representative thermal behavior.
+
+Even on the larger domain, the strongly clustered configurations exhibited approximately 63% higher mean conductivity than the uncorrelated configurations.
+
+## Final thoughts
+The investigation demonstrates that porosity alone is insufficient to describe the effective thermal conductivity of the modeled porous materials. The spatial arrangement of the constituent phases can substantially influence both the magnitude and variability of heat transport.
+
+If I were to extend this investigation, I would quantify microstructural properties such as solid-phase connectivity, tortuosity, and pore orientation to determine which provide the greatest predictive value beyond porosity alone.
+
+There are limitations to the current model. The microstructures are synthetic and two-dimensional, interfacial thermal resistance is not explicitly modeled, and the constituent conductivities are temperature-independent. Additionally, the results have not been experimentally validated.
+
+Nevertheless, this was a useful exercise in understanding how a material's internal architecture influences its macroscopic thermal properties, even when its composition remains unchanged.
