@@ -5,10 +5,10 @@ export const OutArrow = () => (
 );
 
 /** Text link to something off the page: a paper, a repository, a live site. */
-export function OutLink({ href, children, className = 'proj-link' }) {
+export function OutLink({ href, children, className = 'proj-link', arrow = true }) {
   return (
     <a href={href} className={className} target="_blank" rel="noopener noreferrer">
-      {children} <OutArrow />
+      {children} {arrow && <OutArrow />}
     </a>
   );
 }

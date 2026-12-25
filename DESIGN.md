@@ -7,7 +7,7 @@ A researcher's personal site: warm paper, dark ink, Aggie maroon. Quiet, specifi
 
 ## Color
 - Light: a light, near-neutral cream `--bg` (#faf8f4), ink `--ink`, maroon `--accent`. Dark: warm charcoal with a soft coral accent.
-- Maroon marks labels, organizations, results, hover and the current page. Secondary links (case study, watch, paper, code) rest in `--muted` and turn maroon on hover.
+- Maroon marks labels, organizations, results, hover and the current page. Links that lead on (case study, all projects, a paper inside a project) are maroon at rest; minor ones (watch, the index's paper and code links) rest in `--muted` until hover.
 - `--heat` is for temperature data only, never interface.
 - `--faint` is for decoration and diagram lines. Text uses `--muted` or darker.
 
@@ -35,7 +35,6 @@ A researcher's personal site: warm paper, dark ink, Aggie maroon. Quiet, specifi
 - Depth comes from hairlines and tone, not shadows. The open assistant panel is the exception.
 
 ## Intentional choices (keep)
-- Typed-name intro with a maroon bar, once per session, skippable, off with reduced motion.
 - "Watch how it works" walkthroughs and hand-drawn schematic diagrams.
 - Drifting photography strip with place captions, held to the page frame (edge to edge on phones).
 - Maroon top edge on the walkthrough dialog.
@@ -46,8 +45,8 @@ A researcher's personal site: warm paper, dark ink, Aggie maroon. Quiet, specifi
 ## Interaction
 - Hover lift or image zoom only on things that can be clicked.
 - Focus: 2px accent outline, 2px away, everywhere.
-- Color changes take `--hover` (160ms); anything that moves or grows takes `--move` (240ms, `--ease-out`). The intro keeps its own timing.
-- Links in running text are always underlined. Titles and action links have none at rest; it fades in on hover.
+- Color changes take `--hover` (160ms); anything that moves or grows takes `--move` (240ms, `--ease-out`).
+- Links in article text are always underlined. The hero's interest links are maroon and underline on hover. Titles and action links have none at rest; it fades in on hover.
 - Header links, Resume included, are plain text: hover darkens them and draws a quiet rule. Maroon and its underline mark the current page only. The article contents rail works the same way.
 
 ## Articles

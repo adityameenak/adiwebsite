@@ -69,7 +69,7 @@ export default function ProjectDossier({ project, onClose, onStep }) {
     const dialog = ref.current;
     if (!dialog.open) dialog.showModal();
     const root = document.documentElement;
-    // A class, not an inline style, so it cannot clobber the intro's or the assistant's own lock.
+    // A class, not an inline style, so it cannot clobber the assistant's own lock.
     root.classList.add('has-dossier');
     window.__lenis?.stop();
     return () => {
@@ -107,7 +107,7 @@ export default function ProjectDossier({ project, onClose, onStep }) {
             <dl className="dos__facts">
               {dossier.facts.map(([term, value]) => (
                 <div key={term}>
-                  <dt>{term}</dt>
+                  <dt className={term === 'Results' ? 'is-result' : undefined}>{term}</dt>
                   <dd>{value}</dd>
                 </div>
               ))}

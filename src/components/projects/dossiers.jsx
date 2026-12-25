@@ -58,9 +58,9 @@ export const DOSSIERS = {
     facts: [
       ['Problem', 'A failing cell can trigger thermal runaway in adjacent cells. The barrier must conduct heat in normal operation and block it during a failure.'],
       ['Method', '1D and 2D finite-volume conduction with Arrhenius self-heating, operator splitting and adaptive time stepping; 18 verification tests.'],
-      ['Results', 'The switch loses 1 cell of 5 and peaks at 38.0 °C in normal use. 361 designs mapped; 6 materials compared and 452 silicone recipes screened.'],
-      ['Cold plate', 'With a cold plate under every cell, all materials run at 36.3–38.7 °C and the switch loses most of its advantage. Aerogel then needs the thinnest layer, 1.4 mm.'],
-      ['Lab work', 'Porous TiO₂–CaCO₃ foams kept a conductivity of 0.19–0.37 W/m·K after 1 h at 900 °C. They act as static insulators and do not switch.'],
+      ['Results', 'The switch loses 1 cell of 5 and peaks at 38.0 °C in normal use. 361 designs mapped; 6 materials compared and 452 silicone recipes screened.'],
+      ['Cold plate', 'With a cold plate under every cell, all materials run at 36.3–38.7 °C and the switch loses most of its advantage. Aerogel then needs the thinnest layer, 1.4 mm.'],
+      ['Lab work', 'Porous TiO₂–CaCO₃ foams kept a conductivity of 0.19–0.37 W/m·K after 1 h at 900 °C. They act as static insulators and do not switch.'],
       ['Limits', 'The cell models are simplified and the cooling values assumed, so results are qualitative. The chosen formulation has not been made or tested.'],
       ['Tools', 'Python, finite-volume simulation.'],
     ],
@@ -116,14 +116,14 @@ export const DOSSIERS = {
     facts: [
       ['Problem', 'Cycler exports reach a model by ad hoc steps, and accuracy is often quoted on the data used for fitting.'],
       ['Method', 'Thevenin models fitted by bounded least squares with uncertainty warnings, checked on held-out cycles; an extended Kalman filter tracks charge.'],
-      ['Results', 'Median voltage error 27.5 mV against 34.0 mV for the simplest model; state of charge within about 1% from 10 to 40 °C.'],
+      ['Results', 'Median voltage error 27.5 mV against 34.0 mV for the simplest model; state of charge within about 1% from 10 to 40 °C.'],
       ['Status', 'v0.3.0 alpha, one cell type validated. The digital-twin layer did not pass its rehearsal.'],
       ['Tools', 'Python, NumPy, SciPy, pandas; about 600 tests.'],
     ],
     links: [['Code on GitHub', 'https://github.com/adityameenak/CellTwin'], ['PyPI', 'https://pypi.org/project/celltwin/']],
     views: [
       { label: 'Prediction', image: image(`${CELL}/us06-prediction.png`, 'Measured and predicted voltage on a held-out US06 drive cycle'), caption: 'A held-out drive cycle. LG 18650HG2 data: Kollmeyer, Naguib and Skells, McMaster University, CC BY 4.0.' },
-      { label: 'Comparison', image: image(`${CELL}/model-comparison.png`, 'Voltage error of the baseline and selected model on held-out cycles'), caption: 'Seven held-out cycles at 25 °C.' },
+      { label: 'Comparison', image: image(`${CELL}/model-comparison.png`, 'Voltage error of the baseline and selected model on held-out cycles'), caption: 'Seven held-out cycles at 25 °C.' },
       { label: 'State of charge', image: image(`${CELL}/state-estimation.png`, 'State of charge estimated by the Kalman filter against the reference'), caption: 'Extended Kalman filter against Coulomb counting.' },
       {
         label: 'Model',

@@ -75,7 +75,7 @@ export function ProjectIndex({ selected = false, titleAs: Title = 'h2' }) {
             {!selected && <span className="pix__field">{project.field}</span>}
             <span className="pix__links">
               {LINKS[project.slug].map(([label, href]) => (
-                <OutLink key={href} href={href} className="pix__link">{label}<span className="sr-only">: {project.title}</span></OutLink>
+                <OutLink key={href} href={href} className="pix__link" arrow={false}>{label}<span className="sr-only">: {project.title}</span></OutLink>
               ))}
             </span>
           </div>

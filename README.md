@@ -82,7 +82,6 @@ portfolio-website/
 ├── src/
 │   ├── components/
 │   │   ├── SparseHeader.jsx       # Top bar: wordmark, nav, theme toggle
-│   │   ├── IntroOverlay.jsx       # First-visit intro
 │   │   ├── HeroChapter.jsx        # Home page hero
 │   │   ├── HomeSection.jsx        # Layout shared by the home page sections
 │   │   ├── RoleEntry.jsx          # One role, shared by home Experience and Research

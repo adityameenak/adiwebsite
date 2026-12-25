@@ -1,6 +1,6 @@
 /** A term in the intro, linked to the Wikipedia article that explains it. */
 function WikiLink({ page, children }) {
-  return <a className="ulink" href={`https://en.wikipedia.org/wiki/${page}`} target="_blank" rel="noopener noreferrer">{children}</a>;
+  return <a href={`https://en.wikipedia.org/wiki/${page}`} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
 export default function HeroChapter() {
@@ -23,7 +23,7 @@ export default function HeroChapter() {
           <img
             src="/images/profile-portrait.jpg"
             srcSet="/images/profile-portrait-520.jpg 520w, /images/profile-portrait.jpg 780w"
-            sizes="(max-width: 860px) 148px, 260px"
+            sizes="(max-width: 640px) 148px, 280px"
             width="780"
             height="975"
             alt="Adi in a grey suit and navy tie, standing by a canal lined with trees"
