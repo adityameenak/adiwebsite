@@ -43,7 +43,7 @@ export default function AdiAssistant() {
           aria-haspopup="dialog"
           aria-label="Ask adi.ai, Adi's AI assistant"
         >
-          <AdiMark size={20} className="adi-launcher__mark" />
+          <AdiMark size={18} className="adi-launcher__mark" />
           <span>Ask adi.ai</span>
         </button>
       )}

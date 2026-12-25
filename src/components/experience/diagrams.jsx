@@ -11,7 +11,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-// Each diagram receives `on` (in view, or reduced motion), `t(delay, duration)`
+// Each diagram receives `on` (drawn; always true outside a walkthrough), `t(delay, duration)`
 // and `m`, the url() references for this SVG's arrow markers.
 function Track({ on, t }) {
   const modules = [['COAT', 14], ['BAKE', 72], ['DEVELOP', 130], ['BUFFER', 194], ['OUT', 256]];
@@ -323,8 +323,8 @@ function Xrd({ on, t }) {
 
 const DIAGRAMS = { track: Track, overlay: Overlay, cnn: Cnn, skip: Skip, switch: Switch, conductivity: Conductivity, stack: Stack, pyrolysis: Pyrolysis, xrd: Xrd };
 
-/** Renders a case-study diagram by id; animates once when scrolled into view. */
-export default function Diagram({ id, label }) {
+/** Renders a diagram by id. It shows complete at once; `animated` (the walkthroughs) draws it in instead. */
+export default function Diagram({ id, label, animated = false }) {
   const ref = useRef(null);
   const uid = useId().replace(/:/g, '');
   const inView = useInView(ref, { once: true, amount: 0.4 });
@@ -332,9 +332,10 @@ export default function Diagram({ id, label }) {
   const Body = DIAGRAMS[id];
   if (!Body) return null;
 
-  const on = inView || reduced;
+  const still = reduced || !animated;
+  const on = inView || still;
   const markers = { accent: `url(#${uid}-accent)`, faint: `url(#${uid}-faint)`, ink: `url(#${uid}-ink)` };
-  const t = (delay = 0, duration = 0.8) => (reduced ? { duration: 0 } : { delay, duration, ease: EASE });
+  const t = (delay = 0, duration = 0.8) => (still ? { duration: 0 } : { delay, duration, ease: EASE });
 
   return (
     <svg ref={ref} className="dg" viewBox="0 0 320 180" role="img" aria-label={label}>

@@ -54,9 +54,9 @@ export const DOSSIERS = {
 
   'switchable-thermal-barriers': {
     role: 'First author, with Ryan Loden and Alexandra Quick. Model, solver, tests and paper.',
-    overview: 'A barrier between battery cells that works like a fuse for heat, conducting while cool and insulating once a cell overheats.',
+    overview: 'A thermal-switching barrier between battery cells that conducts heat in normal operation and becomes insulating when a cell overheats.',
     facts: [
-      ['Problem', 'One failing cell can set off its neighbors. The barrier has to pass heat on a normal day and block it during a failure.'],
+      ['Problem', 'A failing cell can trigger thermal runaway in adjacent cells. The barrier must conduct heat in normal operation and block it during a failure.'],
       ['Method', '1D and 2D finite-volume conduction with Arrhenius self-heating, operator splitting and adaptive time stepping; 18 verification tests.'],
       ['Results', 'The switch loses 1 cell of 5 and peaks at 38.0 °C in normal use. 361 designs mapped; 6 materials compared and 452 silicone recipes screened.'],
       ['Cold plate', 'With a cold plate under every cell, all materials run at 36.3–38.7 °C and the switch loses most of its advantage. Aerogel then needs the thinnest layer, 1.4 mm.'],

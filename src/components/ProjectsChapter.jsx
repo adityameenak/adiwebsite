@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { projects } from '../data/content';
-import { useReveal } from '../hooks/useReveal';
 import { OutLink } from './projects/links';
 import { projectAnchor } from './projects/anchor';
 import Illustration from './projects/illustrations';
@@ -32,12 +31,6 @@ const LINKS = {
   sustainapath: [['Live app', 'https://sustainapath.vercel.app/']],
   solariq: [['Live app', 'https://iqsolar.streamlit.app/']],
 };
-
-const OpenMark = () => (
-  <svg className="pix__mark" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />
-  </svg>
-);
 
 const SELECTED = ['switchable-thermal-barriers', 'celltwin', 'lunar-regolith-battery', 'stem-research-finder'];
 
@@ -76,7 +69,6 @@ export function ProjectIndex({ selected = false, titleAs: Title = 'h2' }) {
             <Link to={{ search: `?project=${project.slug}` }} state={{ dossier: true }} className="pix__open" data-project={project.slug} aria-haspopup="dialog">
               {project.title}
             </Link>
-            <OpenMark />
           </Title>
           <p className="pix__summary">{project.summary}</p>
           <div className="pix__foot">
@@ -101,15 +93,14 @@ export function ProjectIndex({ selected = false, titleAs: Title = 'h2' }) {
 }
 
 export default function ProjectsChapter() {
-  const ref = useReveal({ threshold: 0 });
   return (
-    <section ref={ref} id="projects" className="section--page">
+    <section id="projects" className="section--page">
       <div className="frame">
-        <header className="section-head" data-reveal>
+        <header className="section-head">
           <h1 className="section-title">Projects</h1>
           <p className="section-desc">Engineering research and scientific software. Select a project to open it.</p>
         </header>
-        <div data-reveal style={{ '--i': 1 }}><ProjectIndex /></div>
+        <ProjectIndex />
       </div>
     </section>
   );

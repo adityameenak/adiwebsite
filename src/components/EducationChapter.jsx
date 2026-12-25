@@ -1,5 +1,4 @@
 import { education, awards, technicalSkills } from '../data/content';
-import { useReveal } from '../hooks/useReveal';
 
 const COURSEWORK = [
   'Fluid Mechanics',
@@ -15,18 +14,16 @@ const COURSEWORK = [
 ];
 
 export default function EducationChapter() {
-  const ref = useReveal();
-
   return (
-    <section ref={ref} id="education" className="section--page">
+    <section id="education" className="section--page">
       <div className="frame">
-        <header className="section-head" data-reveal>
+        <header className="section-head">
           <h1 className="section-title">Education</h1>
           <p className="section-desc">Degree, honors and the tools I work with.</p>
         </header>
 
         <div className="edu">
-          <div className="edu__main" data-reveal style={{ '--i': 1 }}>
+          <div className="edu__main">
             <h2 className="edu__school">{education.school}</h2>
             <p className="edu__degree">{education.degree}, {education.major}</p>
             <dl className="facts">
@@ -38,7 +35,7 @@ export default function EducationChapter() {
             <p className="edu__courses">{COURSEWORK.join(' · ')}</p>
           </div>
 
-          <div id="awards" className="edu__side" data-reveal style={{ '--i': 2, scrollMarginTop: '88px' }}>
+          <div id="awards" className="edu__side" style={{ scrollMarginTop: '88px' }}>
             <h2 className="label">Honors &amp; awards</h2>
             <ul className="ledger">
               {awards.map((award) => (
@@ -51,7 +48,7 @@ export default function EducationChapter() {
           </div>
         </div>
 
-        <div className="skills" data-reveal style={{ '--i': 3 }}>
+        <div className="skills">
           <h2 className="label">Toolkit</h2>
           <dl>
             {technicalSkills.map((group) => (

@@ -11,7 +11,7 @@ function Scene({ step }) {
     <div className="wt-story" key={step.label}>
       {step.diagram && (
         <Suspense fallback={<div className="dg-placeholder" />}>
-          <Diagram id={step.diagram} label={`Diagram: ${step.label}`} />
+          <Diagram animated id={step.diagram} label={`Diagram: ${step.label}`} />
         </Suspense>
       )}
       {step.chain && (

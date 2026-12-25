@@ -1,5 +1,5 @@
 /* Shares the experience diagrams' classes (.dg); these only retune them for thumbnail size. */
-.ill.dg { flex: none; width: 104px; height: 78px; overflow: visible; }
+.ill.dg { flex: none; width: 80px; height: 60px; overflow: visible; }
 .ill.dg .ln { stroke-width: 1.1; }
 .ill.dg .ink { stroke-width: 1.35; }
 .ill.dg .acc { stroke-width: 1.45; }

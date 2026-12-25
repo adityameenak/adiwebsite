@@ -15,9 +15,6 @@ import './index.css'
 // Article styles and math fonts load only when an article is opened.
 const ArticlePage = lazy(() => import('./pages/ArticlePage.jsx'))
 
-// Section entrances only hide content once this script is running.
-document.documentElement.classList.add('js-reveal')
-
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>

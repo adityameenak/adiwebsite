@@ -1,6 +1,5 @@
 import { Suspense, lazy, useState } from 'react';
 import { experience } from '../data/content';
-import { useReveal } from '../hooks/useReveal';
 import CompanyLogo from './experience/CompanyLogo';
 import RoleWatch, { PLAY_ICON } from './experience/RoleWatch';
 import { splitPeriod } from './experience/period';
@@ -17,18 +16,16 @@ const SamsungWalkthrough = lazy(() => import('./walkthrough/SamsungWalkthrough')
  * ExperienceSummary and ResearchSummary.
  */
 export default function ExperienceChapter() {
-  const ref = useReveal({ threshold: 0.04 });
-
   return (
-    <section ref={ref} id="experience" className="section--page">
+    <section id="experience" className="section--page">
       <div className="frame">
-        <header className="section-head" data-reveal>
+        <header className="section-head">
           <h1 className="section-title">Experience</h1>
           <p className="section-desc">Case studies from the fab and the lab: the problem, the approach and the result.</p>
         </header>
         <div className="xp-roles">
-          {experience.map((job, i) => (
-            <article key={job.id} id={`role-${job.slug}`} data-reveal style={{ '--i': Math.min(i, 2) + 1 }} className="xp-role">
+          {experience.map((job) => (
+            <article key={job.id} id={`role-${job.slug}`} className="xp-role">
               <RoleHeader job={job} />
               {job.kind === 'research' && job.story ? <ResearchStory story={job.story} poster={job.researchPoster} /> : job.cases ? <CaseGrid cases={job.cases} /> : null}
             </article>

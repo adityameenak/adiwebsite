@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useReveal } from '../hooks/useReveal';
 
 // Strip-sized copies (1040px tall, about 2x the sharpest screens need at the
 // strip's height), made from the camera originals where we have them. The
@@ -67,23 +66,24 @@ function useNearViewport() {
 }
 
 export default function PhotographyChapter() {
-  const ref = useReveal();
   const [stripRef, near] = useNearViewport();
 
   return (
-    <section ref={ref} id="photography" className="home-section">
+    <section id="photography" className="home-section">
       <div className="frame">
-        <header className="home-section__head home-section__head--row" data-reveal>
-          <h2 className="home-section__title">Photography</h2>
+        <div className="home-section__grid">
+          <header className="home-section__head">
+            <h2 className="home-section__title">Photography</h2>
+          </header>
           <p className="home-section__note">A few frames from my travels.</p>
-        </header>
-      </div>
+        </div>
 
-      {/* The set is drawn twice so the loop is seamless; the copy is hidden from screen readers. */}
-      <div ref={stripRef} className="photo-strip" data-reveal style={{ '--i': 1 }}>
-        <div className="photo-strip__track">
-          <Strip load={near} />
-          <Strip hidden load={near} />
+        {/* The set is drawn twice so the loop is seamless; the copy is hidden from screen readers. */}
+        <div ref={stripRef} className="photo-strip">
+          <div className="photo-strip__track">
+            <Strip load={near} />
+            <Strip hidden load={near} />
+          </div>
         </div>
       </div>
     </section>

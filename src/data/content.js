@@ -15,11 +15,6 @@ export const about = {
     "I'm a Chemical Engineering honors student at Texas A&M, fascinated by how materials are made, why they behave the way they do, and how far we can push them. My work moves between the lab and the computer, spanning materials research, semiconductor manufacturing, battery safety, and scientific computing.",
     "Here you'll find tools I've built for research discovery, chemical process optimization, and energy analytics, along with my research and writing on semiconductors and energy.",
   ],
-  currently: [
-    "Cell Qualification and Characterization at Tesla, starting January 2027",
-    "Computational materials science and battery modeling",
-    "Independent research, software, and writing",
-  ],
 };
 
 export const experience = [
@@ -129,17 +124,17 @@ export const experience = [
     ],
     tags: ["Silicon Carbide", "Polymer-Derived Ceramics", "Materials Science"],
     logos: ["tamu"],
-    summary: "Turning a liquid polymer into conductive silicon carbide fibers that heat up in a radio-frequency field, and finding how low the bake temperature can go.",
+    summary: "Fabricating conductive silicon carbide fibers from a polymer precursor for radio-frequency heating, and determining the minimum pyrolysis temperature that yields electrical conductivity.",
     org: "Texas A&M · Green Lab",
     place: "College Station, TX",
-    blurb: "Turning a liquid polymer into conductive silicon carbide fibers, and finding how low the bake temperature can go.",
+    blurb: "Fabricating conductive silicon carbide fibers from a polymer precursor and determining the onset temperature of conductivity.",
     walkthrough: {
       title: "From liquid polymer to conductive ceramic",
       subtitle: "Polymer-derived silicon carbide · Green Lab",
       note: "Schematic diagrams, not measured data.",
       steps: [
-        { label: "Goal", diagram: "pyrolysis", text: "Silicon carbide fibers can heat up inside a radio-frequency field, which makes them useful RF susceptors for continuous materials processing. The goal is a fiber that conducts, made at the lowest bake temperature possible." },
-        { label: "Bake", chain: ["Degas", "Cure", "Pyrolyze at 800–1200 °C"], text: "I built the fiber process end to end from liquid polycarbosilane, running 10+ controlled furnace campaigns while varying the ramp rate, temperature and atmosphere." },
+        { label: "Goal", diagram: "pyrolysis", text: "Silicon carbide fibers can heat up inside a radio-frequency field, which makes them useful RF susceptors for continuous materials processing. The goal is to produce conductive fibers at the lowest possible pyrolysis temperature." },
+        { label: "Pyrolyze", chain: ["Degas", "Cure", "Pyrolyze at 800–1200 °C"], text: "I built the fiber process end to end from liquid polycarbosilane, running 10+ controlled furnace campaigns while varying the ramp rate, temperature and atmosphere." },
         { label: "Measure", findings: [["750–800 °C", "is where four-point probe readings show conductivity switching on"]], text: "I measured each run with a four-point probe to find where the material starts to conduct." },
         { label: "Check", diagram: "xrd", text: "XRD showed how much of the fiber became silicon carbide, SEM showed fiber morphology and coating integrity, and a copper RF applicator at 100–200 MHz and 1–10 W tested roll-to-roll heating." },
         { label: "Findings", findings: [["750–800 °C", "opens a lower-temperature processing window for conductive SiC fibers"], ["92%", "silicon carbide phase purity, measured by XRD"]], text: "Conductive fibers can be made at a lower temperature than the furnace campaigns started from." },
@@ -148,7 +143,7 @@ export const experience = [
     kind: "research",
     story: {
       project: {
-        text: "Silicon carbide (SiC) is a tough ceramic that can heat up inside a radio-frequency field, which makes it useful as an RF susceptor. This project makes conductive SiC fibers from a liquid polymer, polycarbosilane (PCS), by baking it in a furnace, for use in continuous materials processing. The goal is to find how low the bake temperature can go while the fibers still conduct electricity.",
+        text: "Silicon carbide (SiC) is a tough ceramic that can heat up inside a radio-frequency field, which makes it useful as an RF susceptor. This project makes conductive SiC fibers from a liquid polymer, polycarbosilane (PCS), through furnace pyrolysis, for use in continuous materials processing. The goal is to determine the minimum pyrolysis temperature at which the fibers remain electrically conductive.",
         diagram: "pyrolysis",
         caption: "The furnace heats the liquid polymer until it turns into ceramic. Between 750 and 800 °C, the material starts to conduct electricity.",
         explainer: {
@@ -194,10 +189,10 @@ export const experience = [
     ],
     tags: ["Battery Safety", "Thermal Management", "Simulation"],
     logos: ["samsung", "tamu"],
-    summary: "Building a coating that acts like a fuse for heat: it carries heat away from battery cells normally, then turns insulating when one fails, to stop thermal runaway from spreading.",
+    summary: "Developing a passive thermal-switching composite that conducts heat away from battery cells during normal operation and becomes insulating when a cell fails, to prevent thermal runaway propagation.",
     org: "Samsung Semiconductor × Texas A&M",
     place: "College Station, TX",
-    blurb: "Building a coating that acts like a fuse for heat, so one failing battery cell can't set off the next.",
+    blurb: "Developing a thermal-switching composite to prevent thermal runaway propagation in lithium-ion batteries.",
     researchPoster: {
       src: "/images/research/thermal-runaway-poster.jpg",
       pdf: "/papers/thermal-runaway-poster.pdf",
@@ -205,7 +200,7 @@ export const experience = [
       alt: "Research poster: Synthesis and characterization of Ti, TiO₂ and CaCO₃ nanowire composites for thermal runaway mitigation in lithium-ion batteries, covering CaCO₃ loading, thermal conductivity, mass loss after 900 °C treatment and SEM morphology.",
     },
     walkthrough: {
-      title: "Building a fuse for heat",
+      title: "A thermal-switching barrier for battery cells",
       subtitle: "Thermal-switching battery composite · Research fellowship",
       note: "Schematic diagrams, not measured data.",
       steps: [
@@ -219,7 +214,7 @@ export const experience = [
     kind: "research",
     story: {
       project: {
-        text: "When one lithium-ion cell overheats, it can set off the cells next to it in a chain reaction called thermal runaway. The barrier between cells has two jobs that pull in opposite directions: carry heat away on a normal day, and block it the moment a cell fails. This project is a passive coating that does both. It conducts heat normally and switches to insulating when things get dangerous, with no sensors or electronics.",
+        text: "When one lithium-ion cell enters thermal runaway, the heat it releases can trigger the same failure in adjacent cells. The barrier between cells must therefore meet two opposing requirements: dissipate heat during normal operation, and block it when a cell fails. This project develops a passive composite that meets both, conducting heat at normal temperatures and becoming insulating at high temperatures, without sensors or electronics.",
         diagram: "switch",
         caption: "Left: when the battery is cool, connected indium carries heat through the barrier. Right: when a cell overheats, the indium melts out and the barrier blocks the heat.",
         explainer: {

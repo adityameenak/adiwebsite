@@ -85,6 +85,7 @@ portfolio-website/
 │   │   ├── IntroOverlay.jsx       # First-visit intro
 │   │   ├── HeroChapter.jsx        # Home page hero
 │   │   ├── HomeSection.jsx        # Layout shared by the home page sections
+│   │   ├── RoleEntry.jsx          # One role, shared by home Experience and Research
 │   │   ├── ExperienceSummary.jsx, SelectedProjects.jsx, EducationSummary.jsx  # Home versions
 │   │   ├── ExperienceChapter.jsx, ProjectsChapter.jsx, EducationChapter.jsx   # Full pages
 │   │   ├── FooterContact.jsx      # Contact footer
@@ -94,7 +95,7 @@ portfolio-website/
 │   │   └── walkthrough/           # Project and experience walkthroughs
 │   ├── content/writing/     # Articles (.mdx)
 │   ├── pages/               # Projects, Experience, Writing, Article, Education, Contact
-│   ├── hooks/               # useTheme, useReveal, useReducedMotion
+│   ├── hooks/               # useTheme, useReducedMotion
 │   ├── data/
 │   │   └── content.js       # All website content
 │   ├── App.jsx              # Routes
